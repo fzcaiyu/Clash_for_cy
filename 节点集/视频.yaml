@@ -2,95 +2,101 @@ proxies:
 
 # 红杏云
 
-  - { name: '🇭🇰 香港负载均衡', type: anytls, server: anqua.chhbuv.cn, port: 28537, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇭🇰 香港01', type: anytls, server: anqua.chhbuv.cn, port: 50491, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇭🇰 香港02', type: anytls, server: anqua.chhbuv.cn, port: 19175, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇭🇰 香港03', type: anytls, server: anqua.chhbuv.cn, port: 25378, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇭🇰 香港04', type: anytls, server: anqua.chhbuv.cn, port: 15783, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇭🇰 香港05', type: anytls, server: anqua.chhbuv.cn, port: 28110, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇭🇰 香港家宽', type: anytls, server: anqua.chhbuv.cn, port: 14455, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇭🇰 香港-BT下载专用', type: anytls, server: anqua.chhbuv.cn, port: 64142, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇸🇬 新加坡负载均衡', type: anytls, server: anqua.chhbuv.cn, port: 17985, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇸🇬 新加坡01', type: anytls, server: anqua.chhbuv.cn, port: 47841, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇸🇬 新加坡02', type: anytls, server: anqua.chhbuv.cn, port: 43991, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇸🇬 新加坡03', type: anytls, server: anqua.chhbuv.cn, port: 51221, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇸🇬 新加坡04', type: anytls, server: anqua.chhbuv.cn, port: 58063, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇸🇬 新加坡原生', type: anytls, server: anqua.chhbuv.cn, port: 57973, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇸🇬 新加坡-BT下载专用', type: anytls, server: anqua.chhbuv.cn, port: 17332, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇯🇵 日本负载均衡', type: anytls, server: anqua.chhbuv.cn, port: 21557, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇯🇵 日本01', type: anytls, server: anqua.chhbuv.cn, port: 30724, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇯🇵 日本02', type: anytls, server: anqua.chhbuv.cn, port: 25147, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇯🇵 日本03', type: anytls, server: anqua.chhbuv.cn, port: 64780, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇯🇵 日本04', type: anytls, server: anqua.chhbuv.cn, port: 34497, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇯🇵 日本原生', type: anytls, server: anqua.chhbuv.cn, port: 61750, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇨🇳 台湾负载均衡', type: anytls, server: anqua.chhbuv.cn, port: 37725, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇨🇳 台湾01', type: anytls, server: anqua.chhbuv.cn, port: 38043, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇨🇳 台湾02', type: anytls, server: anqua.chhbuv.cn, port: 21875, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇨🇳 台湾03', type: anytls, server: anqua.chhbuv.cn, port: 15241, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇨🇳 台湾04', type: anytls, server: anqua.chhbuv.cn, port: 29273, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇨🇳 台湾家宽', type: anytls, server: anqua.chhbuv.cn, port: 17467, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇺🇸 美国负载均衡', type: anytls, server: anqua.chhbuv.cn, port: 20833, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇺🇸 美国01', type: anytls, server: anqua.chhbuv.cn, port: 15299, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇺🇸 美国02', type: anytls, server: anqua.chhbuv.cn, port: 17275, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇺🇸 美国03', type: anytls, server: anqua.chhbuv.cn, port: 57471, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇺🇸 美国04', type: anytls, server: anqua.chhbuv.cn, port: 43281, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇺🇸 美国原生01', type: anytls, server: anqua.chhbuv.cn, port: 33773, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇺🇸 美国原生02', type: anytls, server: anqua.chhbuv.cn, port: 50646, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇰🇷 韩国-首尔', type: anytls, server: anqua.chhbuv.cn, port: 53200, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇰🇷 韩国01', type: anytls, server: anqua.chhbuv.cn, port: 23696, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇰🇷 韩国原生01-2X', type: anytls, server: anqua.chhbuv.cn, port: 32189, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇰🇷 韩国原生02-2X', type: anytls, server: anqua.chhbuv.cn, port: 20504, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇩🇪 德国01', type: anytls, server: anqua.chhbuv.cn, port: 65436, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇩🇪 德国02', type: anytls, server: anqua.chhbuv.cn, port: 11442, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇫🇷 法国01', type: anytls, server: anqua.chhbuv.cn, port: 55676, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇫🇷 法国02', type: anytls, server: anqua.chhbuv.cn, port: 48855, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇬🇧 英国01', type: anytls, server: anqua.chhbuv.cn, port: 34867, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇬🇧 英国02', type: anytls, server: anqua.chhbuv.cn, port: 7759, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇬🇧 英国家宽', type: anytls, server: anqua.chhbuv.cn, port: 2399, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇮🇳 印度-西部', type: anytls, server: anqua.chhbuv.cn, port: 35188, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇮🇳 印度02', type: anytls, server: anqua.chhbuv.cn, port: 30802, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇨🇱 智利', type: anytls, server: anqua.chhbuv.cn, port: 28020, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇧🇷 巴西01', type: anytls, server: anqua.chhbuv.cn, port: 34890, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇧🇷 巴西02', type: anytls, server: anqua.chhbuv.cn, port: 34534, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇪🇸 西班牙', type: anytls, server: anqua.chhbuv.cn, port: 12331, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇨🇭 瑞士', type: anytls, server: anqua.chhbuv.cn, port: 32167, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇸🇪 瑞典', type: anytls, server: anqua.chhbuv.cn, port: 28557, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇲🇽 墨西哥 01', type: anytls, server: anqua.chhbuv.cn, port: 29515, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇲🇽 墨西哥 02', type: anytls, server: anqua.chhbuv.cn, port: 48981, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇨🇦 加拿大', type: anytls, server: anqua.chhbuv.cn, port: 4148, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇨🇦 加拿大家宽', type: anytls, server: anqua.chhbuv.cn, port: 46796, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇦🇺 澳大利亚01', type: anytls, server: anqua.chhbuv.cn, port: 42737, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇦🇺 澳大利亚02', type: anytls, server: anqua.chhbuv.cn, port: 46817, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇦🇪 迪拜 01', type: anytls, server: anqua.chhbuv.cn, port: 45361, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇦🇪 迪拜 02', type: anytls, server: anqua.chhbuv.cn, port: 59479, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇿🇦 南非', type: anytls, server: anqua.chhbuv.cn, port: 47672, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇸🇦 沙特阿拉伯 01', type: anytls, server: anqua.chhbuv.cn, port: 22250, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇸🇦 沙特阿拉伯 02', type: anytls, server: anqua.chhbuv.cn, port: 24307, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇨🇴 哥伦比亚', type: anytls, server: anqua.chhbuv.cn, port: 42341, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇮🇱 以色列', type: anytls, server: anqua.chhbuv.cn, port: 39196, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇻🇳 越南', type: anytls, server: anqua.chhbuv.cn, port: 59178, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇹🇭 泰国', type: anytls, server: anqua.chhbuv.cn, port: 28877, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇲🇾 马来西亚', type: anytls, server: anqua.chhbuv.cn, port: 21632, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇷🇺 莫斯科', type: anytls, server: anqua.chhbuv.cn, port: 20909, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇵🇭 菲律宾', type: anytls, server: anqua.chhbuv.cn, port: 15746, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇳🇬 尼日利亚01', type: anytls, server: anqua.chhbuv.cn, port: 28997, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇳🇬 尼日利亚02', type: anytls, server: anqua.chhbuv.cn, port: 55000, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇮🇩 印度尼西亚', type: anytls, server: anqua.chhbuv.cn, port: 60307, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇹🇷 土耳其', type: anytls, server: anqua.chhbuv.cn, port: 17684, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇬🇷 希腊', type: anytls, server: anqua.chhbuv.cn, port: 33106, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇲🇲 缅甸', type: anytls, server: anqua.chhbuv.cn, port: 35593, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇵🇰 巴基斯坦', type: anytls, server: anqua.chhbuv.cn, port: 18984, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇳🇴 挪威', type: anytls, server: anqua.chhbuv.cn, port: 35024, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇰🇭 柬埔寨', type: anytls, server: anqua.chhbuv.cn, port: 18545, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇪🇬 埃及', type: anytls, server: anqua.chhbuv.cn, port: 33981, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇮🇶 伊拉克', type: anytls, server: anqua.chhbuv.cn, port: 46087, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇧🇩 孟加拉', type: anytls, server: anqua.chhbuv.cn, port: 20528, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇰🇿 哈萨克斯坦', type: anytls, server: anqua.chhbuv.cn, port: 15441, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇦🇷 阿根廷', type: anytls, server: anqua.chhbuv.cn, port: 26886, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇮🇹 意大利', type: anytls, server: anqua.chhbuv.cn, port: 6110, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇳🇱 荷兰', type: anytls, server: anqua.chhbuv.cn, port: 50565, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇲🇦 摩洛哥', type: anytls, server: anqua.chhbuv.cn, port: 62014, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
-  - { name: '🇫🇮 芬兰', type: anytls, server: anqua.chhbuv.cn, port: 49894, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '剩余流量：1193.41 GB', type: anytls, server: anyhx.chhbuv.cn, port: 28537, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '距离下次重置剩余：11 天', type: anytls, server: anyhx.chhbuv.cn, port: 28537, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: 套餐到期：2027-11-09, type: anytls, server: anyhx.chhbuv.cn, port: 28537, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: 🌸官网🌸-hongxingyun.vip, type: anytls, server: anyhx.chhbuv.cn, port: 28537, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: 📤邮箱📤-hongxingjsq@gmail.com, type: anytls, server: anyhx.chhbuv.cn, port: 28537, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: 👽节点异常请至官网刷新订阅重新导入👽, type: anytls, server: anyhx.chhbuv.cn, port: 28537, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇭🇰 香港负载均衡', type: anytls, server: anyhx.chhbuv.cn, port: 28537, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇭🇰 香港01', type: anytls, server: anyhx.chhbuv.cn, port: 50491, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇭🇰 香港02', type: anytls, server: anyhx.chhbuv.cn, port: 19175, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇭🇰 香港03', type: anytls, server: anyhx.chhbuv.cn, port: 25378, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇭🇰 香港04', type: anytls, server: anyhx.chhbuv.cn, port: 15783, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇭🇰 香港05', type: anytls, server: anyhx.chhbuv.cn, port: 28110, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇭🇰 香港家宽', type: anytls, server: anyhx.chhbuv.cn, port: 14455, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇭🇰 香港-BT下载专用', type: anytls, server: anyhx.chhbuv.cn, port: 64142, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇸🇬 新加坡负载均衡', type: anytls, server: anyhx.chhbuv.cn, port: 17985, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇸🇬 新加坡01', type: anytls, server: anyhx.chhbuv.cn, port: 47841, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇸🇬 新加坡02', type: anytls, server: anyhx.chhbuv.cn, port: 43991, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇸🇬 新加坡03', type: anytls, server: anyhx.chhbuv.cn, port: 51221, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇸🇬 新加坡04', type: anytls, server: anyhx.chhbuv.cn, port: 58063, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇸🇬 新加坡原生', type: anytls, server: anyhx.chhbuv.cn, port: 57973, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇸🇬 新加坡-BT下载专用', type: anytls, server: anyhx.chhbuv.cn, port: 17332, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇯🇵 日本负载均衡', type: anytls, server: anyhx.chhbuv.cn, port: 21557, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇯🇵 日本01', type: anytls, server: anyhx.chhbuv.cn, port: 30724, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇯🇵 日本02', type: anytls, server: anyhx.chhbuv.cn, port: 25147, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇯🇵 日本03', type: anytls, server: anyhx.chhbuv.cn, port: 64780, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇯🇵 日本04', type: anytls, server: anyhx.chhbuv.cn, port: 34497, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇯🇵 日本原生', type: anytls, server: anyhx.chhbuv.cn, port: 61750, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇨🇳 台湾负载均衡', type: anytls, server: anyhx.chhbuv.cn, port: 37725, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇨🇳 台湾01', type: anytls, server: anyhx.chhbuv.cn, port: 38043, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇨🇳 台湾02', type: anytls, server: anyhx.chhbuv.cn, port: 21875, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇨🇳 台湾03', type: anytls, server: anyhx.chhbuv.cn, port: 15241, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇨🇳 台湾04', type: anytls, server: anyhx.chhbuv.cn, port: 29273, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇨🇳 台湾家宽', type: anytls, server: anyhx.chhbuv.cn, port: 17467, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇺🇸 美国负载均衡', type: anytls, server: anyhx.chhbuv.cn, port: 20833, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇺🇸 美国01', type: anytls, server: anyhx.chhbuv.cn, port: 15299, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇺🇸 美国02', type: anytls, server: anyhx.chhbuv.cn, port: 17275, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇺🇸 美国03', type: anytls, server: anyhx.chhbuv.cn, port: 57471, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇺🇸 美国04', type: anytls, server: anyhx.chhbuv.cn, port: 43281, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇺🇸 美国原生01', type: anytls, server: anyhx.chhbuv.cn, port: 33773, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇺🇸 美国原生02', type: anytls, server: anyhx.chhbuv.cn, port: 50646, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇰🇷 韩国-首尔', type: anytls, server: anyhx.chhbuv.cn, port: 53200, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇰🇷 韩国01', type: anytls, server: anyhx.chhbuv.cn, port: 23696, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇰🇷 韩国原生01-2X', type: anytls, server: anyhx.chhbuv.cn, port: 32189, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇰🇷 韩国原生02-2X', type: anytls, server: anyhx.chhbuv.cn, port: 20504, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇩🇪 德国01', type: anytls, server: anyhx.chhbuv.cn, port: 65436, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇩🇪 德国02', type: anytls, server: anyhx.chhbuv.cn, port: 11442, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇫🇷 法国01', type: anytls, server: anyhx.chhbuv.cn, port: 55676, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇫🇷 法国02', type: anytls, server: anyhx.chhbuv.cn, port: 48855, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇬🇧 英国01', type: anytls, server: anyhx.chhbuv.cn, port: 34867, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇬🇧 英国02', type: anytls, server: anyhx.chhbuv.cn, port: 7759, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇬🇧 英国家宽', type: anytls, server: anyhx.chhbuv.cn, port: 2399, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇮🇳 印度-西部', type: anytls, server: anyhx.chhbuv.cn, port: 35188, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇮🇳 印度02', type: anytls, server: anyhx.chhbuv.cn, port: 30802, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇨🇱 智利', type: anytls, server: anyhx.chhbuv.cn, port: 28020, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇧🇷 巴西01', type: anytls, server: anyhx.chhbuv.cn, port: 34890, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇧🇷 巴西02', type: anytls, server: anyhx.chhbuv.cn, port: 34534, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇪🇸 西班牙', type: anytls, server: anyhx.chhbuv.cn, port: 12331, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇨🇭 瑞士', type: anytls, server: anyhx.chhbuv.cn, port: 32167, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇸🇪 瑞典', type: anytls, server: anyhx.chhbuv.cn, port: 28557, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇲🇽 墨西哥 01', type: anytls, server: anyhx.chhbuv.cn, port: 29515, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇲🇽 墨西哥 02', type: anytls, server: anyhx.chhbuv.cn, port: 48981, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇨🇦 加拿大', type: anytls, server: anyhx.chhbuv.cn, port: 4148, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇨🇦 加拿大家宽', type: anytls, server: anyhx.chhbuv.cn, port: 46796, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇦🇺 澳大利亚01', type: anytls, server: anyhx.chhbuv.cn, port: 42737, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇦🇺 澳大利亚02', type: anytls, server: anyhx.chhbuv.cn, port: 46817, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇦🇪 迪拜 01', type: anytls, server: anyhx.chhbuv.cn, port: 45361, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇦🇪 迪拜 02', type: anytls, server: anyhx.chhbuv.cn, port: 59479, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇿🇦 南非', type: anytls, server: anyhx.chhbuv.cn, port: 47672, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇸🇦 沙特阿拉伯 01', type: anytls, server: anyhx.chhbuv.cn, port: 22250, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇸🇦 沙特阿拉伯 02', type: anytls, server: anyhx.chhbuv.cn, port: 24307, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇨🇴 哥伦比亚', type: anytls, server: anyhx.chhbuv.cn, port: 42341, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇮🇱 以色列', type: anytls, server: anyhx.chhbuv.cn, port: 39196, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇻🇳 越南', type: anytls, server: anyhx.chhbuv.cn, port: 59178, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇹🇭 泰国', type: anytls, server: anyhx.chhbuv.cn, port: 28877, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇲🇾 马来西亚', type: anytls, server: anyhx.chhbuv.cn, port: 21632, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇷🇺 莫斯科', type: anytls, server: anyhx.chhbuv.cn, port: 20909, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇵🇭 菲律宾', type: anytls, server: anyhx.chhbuv.cn, port: 15746, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇳🇬 尼日利亚01', type: anytls, server: anyhx.chhbuv.cn, port: 28997, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇳🇬 尼日利亚02', type: anytls, server: anyhx.chhbuv.cn, port: 55000, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇮🇩 印度尼西亚', type: anytls, server: anyhx.chhbuv.cn, port: 60307, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇹🇷 土耳其', type: anytls, server: anyhx.chhbuv.cn, port: 17684, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇬🇷 希腊', type: anytls, server: anyhx.chhbuv.cn, port: 33106, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇲🇲 缅甸', type: anytls, server: anyhx.chhbuv.cn, port: 35593, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇵🇰 巴基斯坦', type: anytls, server: anyhx.chhbuv.cn, port: 18984, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇳🇴 挪威', type: anytls, server: anyhx.chhbuv.cn, port: 35024, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇰🇭 柬埔寨', type: anytls, server: anyhx.chhbuv.cn, port: 18545, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇪🇬 埃及', type: anytls, server: anyhx.chhbuv.cn, port: 33981, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇮🇶 伊拉克', type: anytls, server: anyhx.chhbuv.cn, port: 46087, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇧🇩 孟加拉', type: anytls, server: anyhx.chhbuv.cn, port: 20528, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇰🇿 哈萨克斯坦', type: anytls, server: anyhx.chhbuv.cn, port: 15441, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇦🇷 阿根廷', type: anytls, server: anyhx.chhbuv.cn, port: 26886, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇮🇹 意大利', type: anytls, server: anyhx.chhbuv.cn, port: 6110, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇳🇱 荷兰', type: anytls, server: anyhx.chhbuv.cn, port: 50565, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇲🇦 摩洛哥', type: anytls, server: anyhx.chhbuv.cn, port: 62014, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
+  - { name: '🇫🇮 芬兰', type: anytls, server: anyhx.chhbuv.cn, port: 49894, password: a3f80467-1963-4e94-9683-4aeb6f5a19e9, udp: true, sni: pds-sync.aliyundrive.com, skip-cert-verify: true }
 
 # 台湾米切
 
