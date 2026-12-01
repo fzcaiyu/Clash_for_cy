@@ -1,99 +1,76 @@
 payload:
-  # Microsoft 全球核心服务域名
-  ## 主要服务域名 - 保留原有
-  - DOMAIN-SUFFIX,microsoft.com  # 主站点
-  - DOMAIN-SUFFIX,microsoftonline.com  # 在线服务
-  - DOMAIN-SUFFIX,windows.com  # Windows 系统
-  - DOMAIN-SUFFIX,live.com  # Live 服务
-
-  # 新增国际业务域名
-  ## 北美洲
-  - DOMAIN-SUFFIX,microsoft.ca  # 加拿大业务
-  - DOMAIN-SUFFIX,microsoft.us  # 美国业务
-  - DOMAIN-SUFFIX,microsoft.com.mx  # 墨西哥业务
-
-  ## 南美洲
-  - DOMAIN-SUFFIX,microsoft.com.br  # 巴西业务
-  - DOMAIN-SUFFIX,microsoft.cl  # 智利业务
-  - DOMAIN-SUFFIX,microsoft.com.ar  # 阿根廷业务
-  - DOMAIN-SUFFIX,microsoft.co  # 哥伦比亚业务
-
-  ## 欧洲
-  - DOMAIN-SUFFIX,microsoft.de  # 德国业务
-  - DOMAIN-SUFFIX,microsoft.fr  # 法国业务
-  - DOMAIN-SUFFIX,microsoft.co.uk  # 英国业务
-  - DOMAIN-SUFFIX,microsoft.es  # 西班牙业务
-  - DOMAIN-SUFFIX,microsoft.it  # 意大利业务
-  - DOMAIN-SUFFIX,microsoft.nl  # 荷兰业务
-  - DOMAIN-SUFFIX,microsoft.pl  # 波兰业务
-  - DOMAIN-SUFFIX,microsoft.se  # 瑞典业务
-  - DOMAIN-SUFFIX,microsoft.no  # 挪威业务
-  - DOMAIN-SUFFIX,microsoft.dk  # 丹麦业务
-  - DOMAIN-SUFFIX,microsoft.fi  # 芬兰业务
-  - DOMAIN-SUFFIX,microsoft.ch  # 瑞士业务
-  - DOMAIN-SUFFIX,microsoft.at  # 奥地利业务
-
-  ## 亚洲
-  - DOMAIN-SUFFIX,microsoft.co.jp  # 日本业务
-  - DOMAIN-SUFFIX,microsoft.co.kr  # 韩国业务
-  - DOMAIN-SUFFIX,microsoft.com.tw  # 台湾业务
-  - DOMAIN-SUFFIX,microsoft.com.hk  # 香港业务
-  - DOMAIN-SUFFIX,microsoft.co.in  # 印度业务
-  - DOMAIN-SUFFIX,microsoft.com.sg  # 新加坡业务
-  - DOMAIN-SUFFIX,microsoft.ae  # 阿联酋业务
-  - DOMAIN-SUFFIX,microsoft.com.sa  # 沙特阿拉伯业务
-  - DOMAIN-SUFFIX,microsoft.com.pk  # 巴基斯坦业务
-  - DOMAIN-SUFFIX,microsoft.com.bd  # 孟加拉国业务
-
-  ## 大洋洲
-  - DOMAIN-SUFFIX,microsoft.com.au  # 澳大利亚业务
-  - DOMAIN-SUFFIX,microsoft.co.nz  # 新西兰业务
-
-  ## 非洲和中东
-  - DOMAIN-SUFFIX,microsoft.co.za  # 南非业务
-  - DOMAIN-SUFFIX,microsoft.com.eg  # 埃及业务
-
-  # 重要服务域名 - 补充和保留原有
-  ## 云服务
-  - DOMAIN-SUFFIX,azure.com  # Azure 云服务
-  - DOMAIN-SUFFIX,azureedge.net  # Azure CDN
-  - DOMAIN-SUFFIX,windowsazure.com  # Windows Azure
-  - DOMAIN-SUFFIX,cloudapp.net  # 云应用服务
-
-  ## 办公服务
-  - DOMAIN-SUFFIX,office.com  # Office 主站
-  - DOMAIN-SUFFIX,office365.com  # Office 365
-  - DOMAIN-SUFFIX,sharepoint.com  # SharePoint
-  - DOMAIN-SUFFIX,sharepointonline.com  # SharePoint Online
-  - DOMAIN-SUFFIX,outlook.com  # Outlook 邮件
-  - DOMAIN-SUFFIX,onenote.com  # OneNote
-  - DOMAIN-SUFFIX,yammer.com  # 企业社交
-
-  ## 开发者服务
-  - DOMAIN-SUFFIX,visualstudio.com  # Visual Studio
-  - DOMAIN-SUFFIX,asp.net  # ASP.NET
-  - DOMAIN-SUFFIX,msdn.com  # 开发者网络
-
-  ## 身份和安全服务
-  - DOMAIN-SUFFIX,msidentity.com  # 身份服务
+  # ========== 1. 核心主域名与账号身份 ==========
+  - DOMAIN-SUFFIX,microsoft.com  # 微软主站及大部分服务接口
+  - DOMAIN-SUFFIX,live.com  # Microsoft 账户 / Live 服务
+  - DOMAIN-SUFFIX,live.net  # Live 服务
+  - DOMAIN-SUFFIX,hotmail.com  # Hotmail 邮箱
+  - DOMAIN-SUFFIX,microsoftonline.com  # Entra ID / Microsoft 365 登录
   - DOMAIN-SUFFIX,msauth.net  # 身份认证
+  - DOMAIN-SUFFIX,msftauth.net  # 登录页面静态资源
+  - DOMAIN-SUFFIX,msauthimages.net  # 登录页面图片
+  - DOMAIN-SUFFIX,msidentity.com  # 身份服务（待确认是否为微软域名）
   - DOMAIN-SUFFIX,phonefactor.net  # 多因素认证
 
-  ## 通讯服务
-  - DOMAIN-SUFFIX,skype.com  # Skype
-  - DOMAIN-SUFFIX,teams.com  # Teams
+  # ========== 2. Windows 系统、更新与商店 ==========
+  - DOMAIN-SUFFIX,windows.com  # Windows 系统 / 推送通知
+  - DOMAIN-SUFFIX,windowsupdate.com  # Windows 更新
+  - DOMAIN-SUFFIX,msftconnecttest.com  # Windows 联网检测
+  - DOMAIN-SUFFIX,msftncsi.com  # 网络连接状态指示
+  - DOMAIN-SUFFIX,msn.com  # 商店推荐内容及资源
+  - DOMAIN-SUFFIX,aka.ms  # 微软短链跳转
+  - DOMAIN-SUFFIX,onestore.ms  # 商店相关
+  - DOMAIN-SUFFIX,msedge.net  # Edge / 更新相关 CDN
+  - DOMAIN-SUFFIX,msecnd.net  # 微软 CDN
+  - DOMAIN-SUFFIX,msftstatic.com  # 微软静态资源
 
-  ## 游戏服务
+  # ========== 3. Azure 云服务与 CDN ==========
+  - DOMAIN-SUFFIX,azure.com  # Azure 云服务
+  - DOMAIN-SUFFIX,azure.net  # Azure 通用
+  - DOMAIN-SUFFIX,windowsazure.com  # Windows Azure
+  - DOMAIN-SUFFIX,windows.net  # Azure 存储等服务
+  - DOMAIN-SUFFIX,azureedge.net  # Azure CDN（第三方也在用）
+  - DOMAIN-SUFFIX,azurefd.net  # Azure Front Door
+  - DOMAIN-SUFFIX,azure-api.net  # Azure API 管理
+  - DOMAIN-SUFFIX,cloudapp.net  # 云应用服务（第三方也在用）
+  - DOMAIN-SUFFIX,trafficmanager.net  # Azure 流量管理器（第三方也在用）
+  # - DOMAIN-SUFFIX,azurewebsites.net  # 托管网站，第三方很多，按需开启
+
+  # ========== 4. Microsoft 365 办公与云存储 ==========
+  - DOMAIN-SUFFIX,office.com  # Office 主站
+  - DOMAIN-SUFFIX,office.net  # Office 静态资源
+  - DOMAIN-SUFFIX,office365.com  # Office 365
+  - DOMAIN-SUFFIX,msocdn.com  # Office 静态资源 CDN
+  - DOMAIN-SUFFIX,outlook.com  # Outlook 邮件
+  - DOMAIN-SUFFIX,sharepoint.com  # SharePoint
+  - DOMAIN-SUFFIX,sharepointonline.com  # SharePoint Online
+  - DOMAIN-SUFFIX,onenote.com  # OneNote
+  - DOMAIN-SUFFIX,yammer.com  # 企业社交
+  - DOMAIN-SUFFIX,sfx.ms  # OneDrive 资源
+  - DOMAIN-KEYWORD,1drv  # OneDrive 短链
+  - DOMAIN-KEYWORD,onedrive  # OneDrive
+  - DOMAIN-KEYWORD,skydrive  # SkyDrive（OneDrive 旧名）
+
+  # ========== 5. 通讯服务 ==========
+  - DOMAIN-SUFFIX,skype.com  # Skype
+  - DOMAIN-SUFFIX,lync.com  # Skype for Business 旧域名
+  - DOMAIN-SUFFIX,teams.com  # Teams（存疑，建议核实）
+
+  # ========== 6. 开发者服务 ==========
+  - DOMAIN-SUFFIX,visualstudio.com  # Visual Studio
+  - DOMAIN-SUFFIX,vsassets.io  # VS / VS Code 扩展资源
+  - DOMAIN-SUFFIX,asp.net  # ASP.NET
+  - DOMAIN-SUFFIX,msdn.com  # 开发者网络
+  - DOMAIN-SUFFIX,nuget.org  # NuGet 包源
+  - DOMAIN-SUFFIX,appcenter.ms  # App Center
+
+  # ========== 7. 搜索与游戏 ==========
+  - DOMAIN-SUFFIX,bing.com  # Bing 搜索
+  - DOMAIN-SUFFIX,bing.net  # Bing 资源
   - DOMAIN-SUFFIX,xbox.com  # Xbox 主站
   - DOMAIN-SUFFIX,xboxlive.com  # Xbox 在线服务
+  - DOMAIN-SUFFIX,xboxservices.com  # Xbox 服务
+  - DOMAIN-SUFFIX,minecraft.net  # Minecraft
+  - DOMAIN-SUFFIX,mojang.com  # Mojang
 
-  # 保留原有的关键词和特殊域名
-  - DOMAIN-KEYWORD,1drv
-  - DOMAIN-KEYWORD,microsoft
-  - DOMAIN-KEYWORD,onedrive
-  - DOMAIN-KEYWORD,skydrive
-
-  # 其他原有重要域名保持不变
-  - DOMAIN-SUFFIX,windows.net
-  - DOMAIN-SUFFIX,windowsupdate.com
-  - DOMAIN-SUFFIX,trafficmanager.net
+  # ========== 8. 兜底关键词 ==========
+  - DOMAIN-KEYWORD,microsoft  # 匹配所有含 microsoft 的域名（含各国区域域名）
