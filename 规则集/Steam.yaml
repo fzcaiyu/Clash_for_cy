@@ -29,7 +29,6 @@ payload:
   # 设备和系统全面支持
   ## Windows 系统
   - PROCESS-NAME,steam.exe  # Steam Windows 应用进程
-  - DOMAIN-SUFFIX,windows.com  # Windows 系统域名
 
   ## MacOS 系统
   - PROCESS-NAME,Steam.app  # Steam MacOS 应用进程
