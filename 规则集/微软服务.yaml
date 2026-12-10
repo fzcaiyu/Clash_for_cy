@@ -74,3 +74,10 @@ payload:
 
   # ========== 8. 兜底关键词 ==========
   - DOMAIN-KEYWORD,microsoft  # 匹配所有含 microsoft 的域名（含各国区域域名）
+
+  # ========== 9. 微软商店（以下域名已被上方规则覆盖，显式列出便于核对）==========
+  - DOMAIN-SUFFIX,microsoftstore.com  # 微软商店网站
+  - DOMAIN-SUFFIX,microsoftstore.com.hk  # 微软商店（香港）
+  - DOMAIN-SUFFIX,displaycatalog.mp.microsoft.com  # 商店应用目录
+  - DOMAIN-SUFFIX,storeedgefd.dsx.mp.microsoft.com  # 商店接口
+  - DOMAIN-SUFFIX,dl.delivery.mp.microsoft.com  # 商店下载
