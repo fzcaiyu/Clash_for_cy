@@ -149,7 +149,7 @@ proxy-groups:                           # 策略组配置
   - name: 🧠 | 智能 AI                  # 海外 AI 策略组
     type: select                        # 手动选择
     proxies:                            # 可选出口
-      - ➿️ 【-专用线路-】                # 优先走专用线路
+      - ➿️ 【-视频线路-】                # 优先走专用线路
       - 🌍 默认联网方式                  # 回退到默认联网方式
 
   - name: ▶️ | YouTube                  # YouTube 策略组
