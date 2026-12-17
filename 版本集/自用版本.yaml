@@ -1,840 +1,577 @@
-port: 7890
-socks-port: 7891
-mixed-port: 7892
-allow-lan: false
-bind-address: '*'
-mode: rule
-log-level: info
-ipv6: false
-find-process-mode: strict
-external-controller: '127.0.0.1:9090'
-profile:
-  store-selected: true
-  store-fake-ip: true
-unified-delay: true
-tcp-concurrent: true
-global-client-fingerprint: chrome
-ntp:
-  enable: true
-  write-to-system: false
-  server: ntp.aliyun.com
-  port: 123
-  interval: 30
-sniffer:
-  enable: true
-  force-dns-mapping: true
-  parse-pure-ip: true
-dns:
-  enable: true
-  listen: ':53'
-  enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.1/16
-  fake-ip-filter-mode: blacklist
-  prefer-h3: false
-  respect-rules: true
-  use-hosts: false
-  use-system-hosts: false
-  ipv6: true
-  fake-ip-filter:
-    - '*.lan'
-    - '*.local'
-    - '*.arpa'
-    - 'time.*.com'
-    - 'ntp.*.com'
-    - +.market.xiaomi.com
-    - localhost.ptlogin2.qq.com
-    - '*.msftncsi.com'
-    - www.msftconnecttest.com
-  default-nameserver:
-    - system
-    - 223.6.6.6
-    - 8.8.8.8
-    - '2400:3200::1'
-    - '2001:4860:4860::8888'
-  nameserver:
-    - 'https://doh.pub/dns-query'
-    - 'https://dns.alidns.com/dns-query'
-    - 8.8.8.8
-  direct-nameserver:
-    - 'https://doh.pub/dns-query'
-    - 'https://dns.alidns.com/dns-query'
-    - 223.5.5.5
-    - 119.29.29.29
-  direct-nameserver-follow-policy: true
-  fallback:
-    - 'https://1.1.1.1/dns-query'
-    - 'https://8.8.8.8/dns-query'
-    - 'https://dns.google/dns-query'
-  fallback-filter:
-    geoip: true
-    geoip-code: CN
-    ipcidr:
-      - 240.0.0.0/4
-      - 0.0.0.0/32
-    domain:
-      - +.google.com
-      - +.facebook.com
-      - +.youtube.com
-      - +.twitter.com
-      - +.github.com
-  proxy-server-nameserver:
-    - 'https://doh.pub/dns-query'
-    - 'https://dns.alidns.com/dns-query'
-    - 'tls://223.5.5.5'
-tun:
-  enable: true
-  stack: system
-  auto-route: true
-  auto-detect-interface: true
-  strict-route: true
-  dns-hijack:
-    - 'any:53'
-  device: SakuraiTunnel
-  mtu: 1500
-  endpoint-independent-nat: true
+port: 7890                              # HTTP 代理端口
+socks-port: 7891                        # SOCKS5 代理端口
+mixed-port: 7892                        # HTTP/SOCKS5 混合代理端口
+allow-lan: false                        # 禁止局域网其他设备连接（仅本机使用）
+bind-address: '*'                       # 监听所有本地网络接口
+mode: rule                              # 按规则分流模式
+log-level: info                         # 日志级别：info
+ipv6: false                             # 禁用全局 IPv6 代理，减少双栈绕路与超时
+find-process-mode: strict               # 严格匹配发起连接的本地进程
+external-controller: '127.0.0.1:9090'   # 本地控制器 API 地址与端口
+profile:                                # 持久化配置
+  store-selected: true                  # 保存各策略组手动选择的节点
+  store-fake-ip: true                   # 保存 Fake-IP 映射缓存，加快二次访问
+unified-delay: true                     # 统一延迟测速（排除握手波动）
+tcp-concurrent: true                    # 启用 TCP 并发连接，降低首包延迟
+global-client-fingerprint: chrome       # 伪装 Chrome TLS 指纹
+ntp:                                    # 内置 NTP 时间同步
+  enable: true                          # 启用 NTP 校时（TLS/证书校验依赖准确时间）
+  write-to-system: false                # 不直接修改系统时间
+  server: ntp.aliyun.com                # 阿里云 NTP 服务器
+  port: 123                             # NTP 端口
+  interval: 30                          # 校时间隔（分钟）
+sniffer:                                # 流量嗅探（还原真实域名）
+  enable: true                          # 启用域名嗅探
+  force-dns-mapping: true               # 强制对 DNS 映射连接进行嗅探
+  parse-pure-ip: true                   # 对纯 IP 连接尝试嗅探域名
+dns:                                    # DNS 解析配置
+  enable: true                          # 启用内置 DNS 服务
+  listen: ':53'                         # 监听 53 端口
+  enhanced-mode: fake-ip                # 使用 Fake-IP 模式，分流更干净、防污染
+  fake-ip-range: 198.18.0.1/16          # Fake-IP 虚拟网段
+  fake-ip-filter-mode: blacklist        # 黑名单模式：命中的域名直接返回真实 IP
+  prefer-h3: false                      # 关闭 HTTP/3 DoH3 优先，提升兼容性
+  respect-rules: true                   # DNS 解析遵循分流规则
+  use-hosts: false                      # 不使用自定义 hosts
+  use-system-hosts: false               # 不使用系统 hosts
+  ipv6: false                           # 与全局 ipv6: false 保持一致，避免无效 AAAA
+  fake-ip-filter:                       # 直返真实 IP 的域名列表
+    - '*.lan'                           # 局域网域名
+    - '*.local'                         # mDNS 本地域名
+    - '*.arpa'                          # 反向解析域名
+    - 'time.*.com'                      # 时间同步域名
+    - 'ntp.*.com'                       # NTP 域名
+    - '+.market.xiaomi.com'             # 小米应用商店
+    - localhost.ptlogin2.qq.com         # QQ 登录本地校验
+    - '*.msftncsi.com'                  # Windows 网络状态检测
+    - '*.msftconnecttest.com'           # Windows 联网检测（覆盖 www 等子域名）
+  default-nameserver:                   # 用于解析 DoH 域名的基础 DNS
+    - 223.5.5.5                         # 阿里 DNS
+    - 119.29.29.29                      # 腾讯 DNS
+  nameserver:                           # 默认 DNS（国内优先，避免污染）
+    - 'https://doh.pub/dns-query'       # 腾讯 DNSPod DoH
+    - 'https://dns.alidns.com/dns-query' # 阿里 DNS DoH
+  direct-nameserver:                    # 直连流量专用 DNS
+    - 'https://doh.pub/dns-query'       # 腾讯 DNSPod DoH
+    - 'https://dns.alidns.com/dns-query' # 阿里 DNS DoH
+  direct-nameserver-follow-policy: true # 直连 DNS 严格跟随分流策略
+  fallback:                             # 海外/疑似污染域名回退 DNS
+    - 'https://1.1.1.1/dns-query'       # Cloudflare DoH
+    - 'https://8.8.8.8/dns-query'       # Google DoH
+  fallback-filter:                      # 触发 fallback 的条件
+    geoip: true                         # 启用 GeoIP 判断
+    geoip-code: CN                      # 非 CN IP 走 fallback
+    ipcidr:                             # 保留/无效 IP 段走 fallback
+      - 240.0.0.0/4                     # 保留地址段
+      - 0.0.0.0/32                      # 未指定地址
+    domain:                             # 常见海外域名强制走 fallback
+      - '+.google.com'                  # Google 域名
+      - '+.facebook.com'                # Facebook 域名
+      - '+.youtube.com'                 # YouTube 域名
+      - '+.twitter.com'                 # Twitter/X 域名
+      - '+.github.com'                  # GitHub 域名
+  proxy-server-nameserver:              # 解析代理节点域名的 DNS（必须走国内直连）
+    - 'https://doh.pub/dns-query'       # 腾讯 DNSPod DoH
+    - 'https://dns.alidns.com/dns-query' # 阿里 DNS DoH
+tun:                                    # TUN 虚拟网卡配置
+  enable: true                          # 启用 TUN 模式接管系统流量
+  stack: system                         # 系统协议栈，稳定性较好
+  auto-route: true                      # 自动写入系统路由表
+  auto-detect-interface: true           # 自动识别出口网卡
+  strict-route: true                    # 严格路由，防止流量绕过 TUN
+  dns-hijack:                           # 劫持 53 端口 DNS 请求
+    - 'any:53'                          # 劫持所有 53 端口查询
+  device: SakuraiTunnel                 # TUN 虚拟网卡名称
+  mtu: 1400                             # 设为 1400 减少 VPN/隧道封装导致的分片丢包
+  endpoint-independent-nat: true        # 开启独立端点 NAT
 
 # ===============================================================================================================================================================
 
-# 代理（节点全部来自 proxy-providers，此处留空）
-proxies: []
+proxies: []                             # 节点全部来自 proxy-providers
 
-# 代理集
-proxy-groups:
+proxy-groups:                           # 策略组配置
+  - name: 🌍 默认联网方式                 # 总开关策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选目标
+      - 🅰️ 【自动 OR 指定】              # 默认自动测速组
+      - ➿️ 【-专用线路-】                # V3 专用线路
+      - ➿️ 【-视频线路-】                # V2 视频线路
+      - ➿️ 【-常规线路-】                # V1 常规线路
+      - ➿️ 【-备用线路-】                # V0 备用线路
 
-  # 默认总开关
-  - name: 🌍 默认联网方式
-    type: select
-    proxies:
-     - 🅰️ 【自动 OR 指定】
-#     - 👉🏼 手动指定
-     - ➿️ 【-专用线路-】     #V3
-     - ➿️ 【-视频线路-】     #V2
-     - ➿️ 【-常规线路-】     #V1
-     - ➿️ 【-备用线路-】     #V0
+  - name: 🅰️ 【自动 OR 指定】            # 自动择优组
+    type: url-test                      # 按延迟自动选最快节点
+    use:                                # 纳入的节点集
+      - 专用                            # V3 专用
+      - 视频                            # V2 视频
+      - 常规                            # V1 常规
+    url: 'https://www.gstatic.com/generate_204' # 连通性测速地址
+    interval: 300                       # 每 5 分钟测速一次
+    tolerance: 50                       # 延迟差超过 50ms 才切换
+    lazy: true                          # 懒加载：仅在有流量使用时测速
 
-  # 手动指定：节点选择入口
-#  - name: 👉🏼 手动指定
-#    type: select
-#    use:
-#     - 专用        #V3
-#     - 视频        #V2
-#     - 常规        #V1
-#     - 备用        #V0
+  - name: ➿️ 【-专用线路-】              # V3 专用线路组
+    type: url-test                      # 自动测速
+    use:                                # 专用节点集
+      - 专用                            # 专用节点
+    url: 'https://www.gstatic.com/generate_204' # 测速地址
+    interval: 300                       # 测速间隔（秒）
+    tolerance: 50                       # 切换容差（毫秒）
+    lazy: true                          # 懒加载
 
-  #自动 OR 指定纳入全部 5 个 provider，按延迟选最低
-  - name: 🅰️ 【自动 OR 指定】
-    type: url-test
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-#     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: ➿️ 【-视频线路-】              # V2 视频线路组
+    type: url-test                      # 自动测速
+    use:                                # 视频节点集
+      - 视频                            # 视频节点
+    url: 'https://www.gstatic.com/generate_204' # 测速地址
+    interval: 300                       # 测速间隔（秒）
+    tolerance: 50                       # 切换容差（毫秒）
+    lazy: true                          # 懒加载
 
-#---------------------------------------------------------------------------------------------------
+  - name: ➿️ 【-常规线路-】              # V1 常规线路组
+    type: url-test                      # 自动测速
+    use:                                # 常规节点集
+      - 常规                            # 常规节点
+    url: 'https://www.gstatic.com/generate_204' # 测速地址
+    interval: 300                       # 测速间隔（秒）
+    tolerance: 50                       # 切换容差（毫秒）
+    lazy: true                          # 懒加载
 
-  - name: ➿️ 【-专用线路-】     #V3
-    type: url-test
-    use:
-     - 专用
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: ➿️ 【-备用线路-】              # V0 备用线路组
+    type: url-test                      # 自动测速
+    use:                                # 备用节点集
+      - 备用                            # 备用节点
+    url: 'https://www.gstatic.com/generate_204' # 测速地址
+    interval: 300                       # 测速间隔（秒）
+    tolerance: 50                       # 切换容差（毫秒）
+    lazy: true                          # 懒加载
 
+  - name: 🧠 | 智能 AI                  # 海外 AI 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - ➿️ 【-专用线路-】                # 优先走专用线路
+      - 🌍 默认联网方式                  # 回退到默认联网方式
 
-  - name: ➿️ 【-视频线路-】     #V2
-    type: url-test
-    use:
-     - 视频
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: ▶️ | YouTube                  # YouTube 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - ➿️ 【-视频线路-】                # 优先走视频线路
+      - 🌍 默认联网方式                  # 回退到默认联网方式
 
+  - name: 🎥 | Netflix                  # Netflix 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: ➿️ 【-常规线路-】     #V1
-    type: url-test
-    use:
-     - 常规
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: 🅱 | BiliBili                 # Bilibili 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - ➡️ [ 直连 ]                     # B站默认直连
+      - 🌍 默认联网方式                  # 备选走代理
 
+  - name: 🏰 | Disney                   # Disney+ 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: ➿️ 【-备用线路-】     #V0
-    type: url-test
-    use:
-     - 备用
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: 🎬 | Emby                     # Emby 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-#---------------------------------------------------------------------------------------------------
-  # 应用策略组：只引用总开关和必要的直连，避免每个组展开全部节点
+  - name: 📺 | H B O                    # HBO 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: 🧠 | 智能 AI
-    type: select
-    proxies:
-     - ➿️ 【-专用线路-】
-#     - 👉🏼 手动指定
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: 📀 | 其他外媒                  # 其他外媒策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: ▶️ | YouTube
-    type: select
-    proxies:
-     - ➿️ 【-视频线路-】
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: 🎮 | Steam                    # Steam 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: 🎥 | Netflix
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: 🕹︎ | 巴哈姆特                  # 巴哈姆特策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: 🅱 | BiliBili
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: 🇫 | Facebook                 # Facebook 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: 🏰 | Disney
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: 📷 | Instagram                # Instagram 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: 🎬 | Emby
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: 🗨 | Line                     # Line 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: 📺 | H B O
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: 💬 | Telegram                 # Telegram 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: 📀 | 其他外媒
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: 🎵 | TikTok                   # TikTok 策略组（修正拼写）
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: 🎮 | Steam
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: ❌︎ | Twitter (X)              # Twitter / X 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: 🕹︎ | 巴哈姆特
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: 📞| WhatsApp                  # WhatsApp 策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: 🇫 | Facebook
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: 🇬 | 谷歌服务                  # Google 服务策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: 📷 | Instagram
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: Ⓜ️ | 微软服务                  # Microsoft 服务策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - ➡️ [ 直连 ]                     # 默认直连
+      - 🌍 默认联网方式                  # 备选走代理
 
-  - name: 🗨 | Line
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: 🍎 | 苹果服务                  # Apple 服务策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - ➡️ [ 直连 ]                     # 默认直连
+      - 🌍 默认联网方式                  # 备选走代理
 
-  - name: 💬 | Telegram
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
+  - name: ➡️ [ 直连 ]                   # 直连出口策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - DIRECT                          # 本地直连
+      - 🌍 默认联网方式                  # 备选走代理
 
-  - name: 🎵 | TikTko
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
-
-
-  - name: ❌︎ | Twitter (X)
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
-
-
-  - name: 📞| WhatsApp
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
-
-  - name: 🇬 | 谷歌服务
-    type: select
-    proxies:
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
-
-  - name: Ⓜ️ | 微软服务
-    type: select
-    proxies:
-     - ➡️ [ 直连 ]
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
-
-  - name: 🍎 | 苹果服务
-    type: select
-    proxies:
-     - ➡️ [ 直连 ]
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
-
-  - name: ➡️ [ 直连 ]
-    type: select
-    proxies:
-     - DIRECT
-     - 🌍 默认联网方式
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
-
-  - name: ⛔ [ 拦截 ]
-    type: select
-    proxies:
-     - REJECT
-    use:
-     - 专用        #V3
-     - 视频        #V2
-     - 常规        #V1
-     - 备用        #V0
-    url: 'https://www.gstatic.com/generate_204'
-    interval: 900
-    tolerance: 50
-    lazy: true 
-
+  - name: ⛔ [ 拦截 ]                   # 拦截出口策略组
+    type: select                        # 手动选择
+    proxies:                            # 可选出口
+      - REJECT                          # 拒绝连接
 
 # ==========================================================================================
 
-# 节点集
-proxy-providers:
+proxy-providers:                        # 远程节点集
+  专用:                                 # V3 专用节点集
+    type: http                          # HTTP 订阅拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%8A%82%E7%82%B9%E9%9B%86/%E4%B8%93%E7%94%A8.yaml" # 节点集链接
+    path: Scannet/专用.yaml             # 本地缓存路径
+    interval: 3600                      # 每小时更新一次
+    health-check:                       # 节点健康检查
+      enable: true                      # 启用测活
+      interval: 300                     # 每 5 分钟测活一次
+      url: https://www.gstatic.com/generate_204 # 测活地址
 
-  专用:          #V3
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%8A%82%E7%82%B9%E9%9B%86/%E4%B8%93%E7%94%A8.yaml"
-    path: Scannet/专用.yaml
-    interval: 3600
-    health-check:
-      enable: true
-      interval: 900
-      url: https://www.gstatic.com/generate_204
+  视频:                                 # V2 视频节点集
+    type: http                          # HTTP 订阅拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%8A%82%E7%82%B9%E9%9B%86/%E8%A7%86%E9%A2%91.yaml" # 节点集链接
+    path: Scannet/视频.yaml             # 本地缓存路径
+    interval: 3600                      # 每小时更新一次
+    health-check:                       # 节点健康检查
+      enable: true                      # 启用测活
+      interval: 300                     # 每 5 分钟测活一次
+      url: https://www.gstatic.com/generate_204 # 测活地址
 
-  视频:          #V2
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%8A%82%E7%82%B9%E9%9B%86/%E8%A7%86%E9%A2%91.yaml"
-    path: Scannet/视频.yaml
-    interval: 3600
-    health-check:
-      enable: true
-      interval: 900
-      url: https://www.gstatic.com/generate_204
+  常规:                                 # V1 常规节点集
+    type: http                          # HTTP 订阅拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%8A%82%E7%82%B9%E9%9B%86/%E5%B8%B8%E8%A7%84.yaml" # 节点集链接
+    path: Scannet/常规.yaml             # 本地缓存路径
+    interval: 3600                      # 每小时更新一次
+    health-check:                       # 节点健康检查
+      enable: true                      # 启用测活
+      interval: 300                     # 每 5 分钟测活一次
+      url: https://www.gstatic.com/generate_204 # 测活地址
 
-  常规:          #V1
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%8A%82%E7%82%B9%E9%9B%86/%E5%B8%B8%E8%A7%84.yaml"
-    path: Scannet/常规.yaml
-    interval: 3600
-    health-check:
-      enable: true
-      interval: 900
-      url: https://www.gstatic.com/generate_204
-
-  备用:          #V0
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%8A%82%E7%82%B9%E9%9B%86/%E5%A4%87%E7%94%A8.yaml"
-    path: Scannet/备用.yaml
-    interval: 3600
-    health-check:
-      enable: true
-      interval: 900
-      url: https://www.gstatic.com/generate_204
+  备用:                                 # V0 备用节点集
+    type: http                          # HTTP 订阅拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%8A%82%E7%82%B9%E9%9B%86/%E5%A4%87%E7%94%A8.yaml" # 节点集链接
+    path: Scannet/备用.yaml             # 本地缓存路径
+    interval: 3600                      # 每小时更新一次
+    health-check:                       # 节点健康检查
+      enable: true                      # 启用测活
+      interval: 300                     # 每 5 分钟测活一次
+      url: https://www.gstatic.com/generate_204 # 测活地址
 
 # =============================================================================================
 
-# 规则集
-rule-providers:
+rule-providers:                         # 远程规则集
+  BiliBili:                             # Bilibili 规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/BiliBili.yaml" # 规则链接
+    path: Scannet/规则集/BiliBili.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-# 功能-[媒体]
+  Disney:                               # Disney+ 规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Disney.yaml" # 规则链接
+    path: Scannet/规则集/Disney.yaml    # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  BiliBili:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/BiliBili.yaml"
-    path: Scannet/规则集/BiliBili.yaml
-    interval: 86400
+  Emby:                                 # Emby 规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Emby.yaml" # 规则链接
+    path: Scannet/规则集/Emby.yaml      # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  Disney:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Disney.yaml"
-    path: Scannet/规则集/Disney.yaml
-    interval: 86400
+  HBO:                                  # HBO 规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/HBO.yaml" # 规则链接
+    path: Scannet/规则集/HBO.yaml       # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  Emby:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Emby.yaml"
-    path: Scannet/规则集/Emby.yaml
-    interval: 86400
+  Netflix:                              # Netflix 规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Netflix.yaml" # 规则链接
+    path: Scannet/规则集/Netflix.yaml   # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  HBO:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/HBO.yaml"
-    path: Scannet/规则集/HBO.yaml
-    interval: 86400
+  YouTube:                              # YouTube 规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/YouTube.yaml" # 规则链接
+    path: Scannet/规则集/YouTube.yaml   # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  Netflix:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Netflix.yaml"
-    path: Scannet/规则集/Netflix.yaml
-    interval: 86400
+  其他外媒:                             # 其他海外媒体规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%85%B6%E4%BB%96%E5%A4%96%E5%AA%92.yaml" # 规则链接
+    path: Scannet/规则集/其他外媒.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  YouTube:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/YouTube.yaml"  
-    path: Scannet/规则集/YouTube.yaml
-    interval: 86400
+  智能AI:                               # 海外 AI 规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%99%BA%E8%83%BDAI.yaml" # 规则链接
+    path: Scannet/规则集/智能AI.yaml    # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  其他外媒:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%85%B6%E4%BB%96%E5%A4%96%E5%AA%92.yaml"
-    path: Scannet/规则集/其他外媒.yaml
-    interval: 86400
+  Steam:                                # Steam 游戏规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Steam.yaml" # 规则链接
+    path: Scannet/规则集/Steam.yaml     # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  智能AI:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%99%BA%E8%83%BDAI.yaml"
-    path: Scannet/规则集/智能AI.yaml
-    interval: 86400
+  巴哈姆特:                             # 巴哈姆特规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%B7%B4%E5%93%88%E5%A7%86%E7%89%B9.yaml" # 规则链接
+    path: Scannet/规则集/巴哈姆特.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-# 功能-[游戏]
+  Facebook:                             # Facebook 规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Facebook.yaml" # 规则链接
+    path: Scannet/规则集/Facebook.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  Steam:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Steam.yaml"
-    path: Scannet/规则集/Steam.yaml
-    interval: 86400
+  Instagram:                            # Instagram 规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Instagram.yaml" # 规则链接
+    path: Scannet/规则集/Instagram.yaml # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  巴哈姆特:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%B7%B4%E5%93%88%E5%A7%86%E7%89%B9.yaml"
-    path: Scannet/规则集/巴哈姆特.yaml
-    interval: 86400
+  Line:                                 # Line 规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Line.yaml" # 规则链接
+    path: Scannet/规则集/Line.yaml      # 本地路径
+    interval: 86400                     # 每天更新一次
 
-# 功能-[社交]
+  Telegram:                             # Telegram 规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Telegram.yaml" # 规则链接
+    path: Scannet/规则集/Telegram.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  Facebook:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Facebook.yaml"
-    path: Scannet/规则集/Facebook.yaml
-    interval: 86400
+  TikTok:                               # TikTok 规则集（修正原 TikTko 拼写，请同步核对仓库文件名）
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/TikTok.yaml" # 规则链接
+    path: Scannet/规则集/TikTok.yaml    # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  Instagram:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Instagram.yaml"
-    path: Scannet/规则集/Instagram.yaml
-    interval: 86400
+  Twitter:                              # Twitter / X 规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Twitter.yaml" # 规则链接
+    path: Scannet/规则集/Twitter.yaml   # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  Line:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Line.yaml"
-    path: Scannet/规则集/Line.yaml
-    interval: 86400
+  WhatsApp:                             # WhatsApp 规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/WhatsApp.yaml" # 规则链接
+    path: Scannet/规则集/WhatsApp.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  Telegram:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Telegram.yaml"
-    path: Scannet/规则集/Telegram.yaml
-    interval: 86400
+  海外云服:                             # 海外云服务规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%B5%B7%E5%A4%96%E4%BA%91%E6%9C%8D.yaml" # 规则链接
+    path: Scannet/规则集/海外云服.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  TikTko:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/TikTko.yaml"
-    path: Scannet/规则集/TikTko.yaml
-    interval: 86400
+  海外媒体:                             # 海外媒体规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%B5%B7%E5%A4%96%E5%AA%92%E4%BD%93.yaml" # 规则链接
+    path: Scannet/规则集/海外媒体.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  Twitter:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/Twitter.yaml"
-    path: Scannet/规则集/Twitter.yaml
-    interval: 86400
+  海外网址:                             # 海外网址规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%B5%B7%E5%A4%96%E7%BD%91%E5%9D%80.yaml" # 规则链接
+    path: Scannet/规则集/海外网址.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  WhatsApp:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/WhatsApp.yaml"
-    path: Scannet/规则集/WhatsApp.yaml
-    interval: 86400
+  恶意劫持:                             # 恶意劫持拦截规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%81%B6%E6%84%8F%E5%8A%AB%E6%8C%81.yaml" # 规则链接
+    path: Scannet/规则集/恶意劫持.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-# 基础-[代理]
+  恶意广告:                             # 恶意广告拦截规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%81%B6%E6%84%8F%E5%B9%BF%E5%91%8A.yaml" # 规则链接
+    path: Scannet/规则集/恶意广告.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  海外云服:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%B5%B7%E5%A4%96%E4%BA%91%E6%9C%8D.yaml"
-    path: Scannet/规则集/海外云服.yaml
-    interval: 86400
+  恶意网址:                             # 恶意网址拦截规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%81%B6%E6%84%8F%E7%BD%91%E5%9D%80.yaml" # 规则链接
+    path: Scannet/规则集/恶意网址.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  海外媒体:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%B5%B7%E5%A4%96%E5%AA%92%E4%BD%93.yaml"
-    path: Scannet/规则集/海外媒体.yaml
-    interval: 86400
+  国内云服:                             # 国内云服与国内 AI 直连规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%9B%BD%E5%86%85%E4%BA%91%E6%9C%8D.yaml" # 规则链接
+    path: Scannet/规则集/国内云服.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  海外网址:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%B5%B7%E5%A4%96%E7%BD%91%E5%9D%80.yaml"
-    path: Scannet/规则集/海外网址.yaml
-    interval: 86400
+  国内程序:                             # 国内程序直连规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%9B%BD%E5%86%85%E7%A8%8B%E5%BA%8F.yaml" # 规则链接
+    path: Scannet/规则集/国内程序.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-# 基础-[屏蔽]
+  国内网址:                             # 国内网址直连规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%9B%BD%E5%86%85%E7%BD%91%E5%9D%80.yaml" # 规则链接
+    path: Scannet/规则集/国内网址.yaml  # 修正原路径名不一致问题
+    interval: 86400                     # 每天更新一次
 
-  恶意劫持:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%81%B6%E6%84%8F%E5%8A%AB%E6%8C%81.yaml"
-    path: Scannet/规则集/恶意劫持.yaml
-    interval: 86400
+  局域网IP:                             # 局域网 IP 直连规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%B1%80%E5%9F%9F%E7%BD%91IP.yaml" # 规则链接
+    path: Scannet/规则集/局域网IP.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  恶意广告:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%81%B6%E6%84%8F%E5%B9%BF%E5%91%8A.yaml"
-    path: Scannet/规则集/恶意广告.yaml
-    interval: 86400
+  微软服务:                             # Microsoft 服务规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%BE%AE%E8%BD%AF%E6%9C%8D%E5%8A%A1.yaml" # 规则链接
+    path: Scannet/规则集/微软服务.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-  恶意网址:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%81%B6%E6%84%8F%E7%BD%91%E5%9D%80.yaml"
-    path: Scannet/规则集/恶意网址.yaml
-    interval: 86400
+  苹果服务:                             # Apple 服务规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E8%8B%B9%E6%9E%9C%E6%9C%8D%E5%8A%A1.yaml" # 规则链接
+    path: Scannet/规则集/苹果服务.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
-# 基础-[直连]
-
-  国内云服:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%9B%BD%E5%86%85%E4%BA%91%E6%9C%8D.yaml"
-    path: Scannet/规则集/国内云服.yaml
-    interval: 86400
-
-  国内程序:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%9B%BD%E5%86%85%E7%A8%8B%E5%BA%8F.yaml"
-    path: Scannet/规则集/国内程序.yaml
-    interval: 86400
-
-  国内网址:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%9B%BD%E5%86%85%E7%BD%91%E5%9D%80.yaml"
-    path: Scannet/规则集/网址.yaml
-    interval: 86400
-
-  局域网IP:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%B1%80%E5%9F%9F%E7%BD%91IP.yaml"
-    path: Scannet/规则集/局域网IP.yaml
-    interval: 86400
-
-  微软服务:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%BE%AE%E8%BD%AF%E6%9C%8D%E5%8A%A1.yaml"
-    path: Scannet/规则集/微软服务.yaml
-    interval: 86400
-
-  苹果服务:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E8%8B%B9%E6%9E%9C%E6%9C%8D%E5%8A%A1.yaml"
-    path: Scannet/规则集/苹果服务.yaml
-    interval: 86400
-
-  谷歌服务:
-    behavior: classical
-    type: http
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E8%B0%B7%E6%AD%8C%E6%9C%8D%E5%8A%A1.yaml"
-    path: Scannet/规则集/谷歌服务.yaml
-    interval: 86400
+  谷歌服务:                             # Google 服务规则集
+    behavior: classical                 # 经典规则格式
+    type: http                          # HTTP 拉取
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E8%B0%B7%E6%AD%8C%E6%9C%8D%E5%8A%A1.yaml" # 规则链接
+    path: Scannet/规则集/谷歌服务.yaml  # 本地路径
+    interval: 86400                     # 每天更新一次
 
 # ==========================================================================================
 
-rules:
+rules:                                  # 分流规则（已修正顺序：先直连/拦截，再海外 AI 与外网，最后兜底）
+  - 'PROCESS-NAME,v2ray,DIRECT'             # V2Ray 进程直连防回环
+  - 'PROCESS-NAME,Surge%203,DIRECT'         # Surge 3 进程直连防回环
+  - 'PROCESS-NAME,ss-local,DIRECT'          # Shadowsocks 进程直连
+  - 'PROCESS-NAME,privoxy,DIRECT'           # Privoxy 进程直连
+  - 'PROCESS-NAME,trojan,DIRECT'            # Trojan 进程直连
+  - 'PROCESS-NAME,trojan-go,DIRECT'         # Trojan-Go 进程直连
+  - 'PROCESS-NAME,naive,DIRECT'             # NaiveProxy 进程直连
+  - 'PROCESS-NAME,Thunder,DIRECT'           # 迅雷直连
+  - 'PROCESS-NAME,DownloadService,DIRECT'   # 下载服务直连
+  - 'PROCESS-NAME,qBittorrent,DIRECT'       # qBittorrent 直连
+  - 'PROCESS-NAME,Transmission,DIRECT'      # Transmission 直连
+  - 'PROCESS-NAME,fdm,DIRECT'               # FDM 直连
+  - 'PROCESS-NAME,aria2c,DIRECT'            # Aria2 直连
+  - 'PROCESS-NAME,Folx,DIRECT'              # Folx 直连
+  - 'PROCESS-NAME,NetTransport,DIRECT'      # NetTransport 直连
+  - 'PROCESS-NAME,uTorrent,DIRECT'          # uTorrent 直连
+  - 'PROCESS-NAME,WebTorrent,DIRECT'        # WebTorrent 直连
 
-  # 使用特定程序的流量直接连接，不通过代理
-  - 'PROCESS-NAME,v2ray,DIRECT'
-  - 'PROCESS-NAME,Surge%203,DIRECT'             # 如进程名实际为 Surge 3，可改为 PROCESS-NAME,Surge 3,DIRECT
-  - 'PROCESS-NAME,ss-local,DIRECT'
-  - 'PROCESS-NAME,privoxy,DIRECT'
-  - 'PROCESS-NAME,trojan,DIRECT'
-  - 'PROCESS-NAME,trojan-go,DIRECT'
-  - 'PROCESS-NAME,naive,DIRECT'
-  - 'PROCESS-NAME,Thunder,DIRECT'
-  - 'PROCESS-NAME,DownloadService,DIRECT'
-  - 'PROCESS-NAME,qBittorrent,DIRECT'
-  - 'PROCESS-NAME,Transmission,DIRECT'
-  - 'PROCESS-NAME,fdm,DIRECT'
-  - 'PROCESS-NAME,aria2c,DIRECT'
-  - 'PROCESS-NAME,Folx,DIRECT'
-  - 'PROCESS-NAME,NetTransport,DIRECT'
-  - 'PROCESS-NAME,uTorrent,DIRECT'
-  - 'PROCESS-NAME,WebTorrent,DIRECT'
+  - RULE-SET,恶意劫持,⛔ [ 拦截 ]            # 优先拦截恶意劫持
+  - RULE-SET,恶意广告,⛔ [ 拦截 ]            # 优先拦截恶意广告
+  - RULE-SET,恶意网址,⛔ [ 拦截 ]            # 优先拦截恶意网站
 
-  # 应用分流
-  - RULE-SET,BiliBili, 🅱 | BiliBili
-  - RULE-SET,Disney, 🏰 | Disney
-  - RULE-SET,Emby, 🎬 | Emby
-  - RULE-SET,HBO, 📺 | H B O
-  - RULE-SET,Netflix, 🎥 | Netflix
-  - RULE-SET,YouTube, ▶️ | YouTube
-  - RULE-SET,其他外媒, 📀 | 其他外媒
+  - RULE-SET,国内云服,➡️ [ 直连 ]            # 国内云服与国内 AI 优先直连
+  - RULE-SET,国内程序,➡️ [ 直连 ]            # 国内程序优先直连
+  - RULE-SET,国内网址,➡️ [ 直连 ]            # 国内网站优先直连
+  - RULE-SET,局域网IP,➡️ [ 直连 ]            # 局域网地址优先直连
 
-  - RULE-SET,智能AI, 🧠 | 智能 AI
+  - RULE-SET,智能AI,🧠 | 智能 AI             # 海外 AI 走专用 AI 组
+  - RULE-SET,BiliBili,🅱 | BiliBili          # B站分流
+  - RULE-SET,Disney,🏰 | Disney              # Disney+ 分流
+  - RULE-SET,Emby,🎬 | Emby                  # Emby 分流
+  - RULE-SET,HBO,📺 | H B O                  # HBO 分流
+  - RULE-SET,Netflix,🎥 | Netflix            # Netflix 分流
+  - RULE-SET,YouTube,▶️ | YouTube            # YouTube 分流
+  - RULE-SET,其他外媒,📀 | 其他外媒          # 其他外媒分流
+  - RULE-SET,Steam,🎮 | Steam                # Steam 分流
+  - RULE-SET,巴哈姆特,🕹︎ | 巴哈姆特          # 巴哈姆特分流
+  - RULE-SET,Facebook,🇫 | Facebook          # Facebook 分流
+  - RULE-SET,Instagram,📷 | Instagram        # Instagram 分流
+  - RULE-SET,Line,🗨 | Line                  # Line 分流
+  - RULE-SET,Telegram,💬 | Telegram          # Telegram 分流
+  - RULE-SET,TikTok,🎵 | TikTok              # TikTok 分流
+  - RULE-SET,Twitter,❌︎ | Twitter (X)        # Twitter / X 分流
+  - RULE-SET,WhatsApp,📞| WhatsApp           # WhatsApp 分流
+  - RULE-SET,微软服务,Ⓜ️ | 微软服务          # 微软服务分流
+  - RULE-SET,苹果服务,🍎 | 苹果服务          # 苹果服务分流
+  - RULE-SET,谷歌服务,🇬 | 谷歌服务          # 谷歌服务分流
 
-  - RULE-SET,Steam, 🎮 | Steam
-  - RULE-SET,巴哈姆特, 🕹︎ | 巴哈姆特
+  - RULE-SET,海外云服,🌍 默认联网方式        # 海外云服务走默认代理
+  - RULE-SET,海外媒体,🌍 默认联网方式        # 海外媒体走默认代理
+  - RULE-SET,海外网址,🌍 默认联网方式        # 海外网址走默认代理
 
-  - RULE-SET,Facebook, 🇫 | Facebook
-  - RULE-SET,Instagram, 📷 | Instagram
-  - RULE-SET,Line, 🗨 | Line
-  - RULE-SET,Telegram, 💬 | Telegram
-  - RULE-SET,TikTko, 🎵 | TikTko
-  - RULE-SET,Twitter, ❌︎ | Twitter (X)
-  - RULE-SET,WhatsApp, 📞| WhatsApp
-
-  - RULE-SET,微软服务, Ⓜ️ | 微软服务
-  - RULE-SET,苹果服务, 🍎 | 苹果服务
-  - RULE-SET,谷歌服务, 🇬 | 谷歌服务
-
-  # 默认海外流量分流
-  - RULE-SET,海外云服,🌍 默认联网方式
-  - RULE-SET,海外媒体,🌍 默认联网方式
-  - RULE-SET,海外网址,🌍 默认联网方式
-
-  # 广告和恶意流量拦截
-  - RULE-SET,恶意劫持,⛔ [ 拦截 ]
-  - RULE-SET,恶意广告,⛔ [ 拦截 ]
-  - RULE-SET,恶意网址,⛔ [ 拦截 ]
-
-  # 默认国内流量直连
-  - RULE-SET,国内云服,➡️ [ 直连 ]
-  - RULE-SET,国内程序,➡️ [ 直连 ]
-  - RULE-SET,国内网址,➡️ [ 直连 ]
-  - RULE-SET,局域网IP,➡️ [ 直连 ]
-
-  # GEOIP 兜底
-  - GEOIP,CN,➡️ [ 直连 ]
-
-  # 其余流量走默认联网方式
-  # 如果你希望强制始终走自动 OR 指定，可改为：- MATCH,🅰️ 【自动 OR 指定】
-  - MATCH,🌍 默认联网方式
+  - GEOIP,CN,➡️ [ 直连 ]                     # 中国大陆 IP 兜底直连
+  - MATCH,🌍 默认联网方式                    # 未命中规则的流量走默认代理
