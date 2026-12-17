@@ -547,6 +547,8 @@ rules:                                  # 分流规则（已修正顺序：先�
   - RULE-SET,国内程序,➡️ [ 直连 ]            # 国内程序优先直连
   - RULE-SET,国内网址,➡️ [ 直连 ]            # 国内网站优先直连
   - RULE-SET,局域网IP,➡️ [ 直连 ]            # 局域网地址优先直连
+  - RULE-SET,微软服务,➡️ [ 直连 ]            # 微软服务优先直连
+  - RULE-SET,苹果服务,➡️ [ 直连 ]            # 苹果服务优先直连
 
   - RULE-SET,智能AI,🧠 | 智能 AI             # 海外 AI 走专用 AI 组
   - RULE-SET,BiliBili,🅱 | BiliBili          # B站分流
@@ -565,8 +567,6 @@ rules:                                  # 分流规则（已修正顺序：先�
   - RULE-SET,TikTok,🎵 | TikTok              # TikTok 分流
   - RULE-SET,Twitter,❌︎ | Twitter (X)        # Twitter / X 分流
   - RULE-SET,WhatsApp,📞| WhatsApp           # WhatsApp 分流
-  - RULE-SET,微软服务,Ⓜ️ | 微软服务          # 微软服务分流
-  - RULE-SET,苹果服务,🍎 | 苹果服务          # 苹果服务分流
   - RULE-SET,谷歌服务,🇬 | 谷歌服务          # 谷歌服务分流
 
   - RULE-SET,海外云服,🌍 默认联网方式        # 海外云服务走默认代理
