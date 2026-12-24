@@ -87,9 +87,24 @@ tun:                                    # TUN 虚拟网卡配置
 
 # ===============================================================================================================================================================
 
-proxies: []                             # 节点全部来自 proxy-providers
+proxies:                                # 本地/特殊出站节点（已通过下方 hidden 策略组隔离，不在前端展示）
+  - name: "Tailnet"                     # Tailscale 内网出站节点
+    type: tailscale                     # 启用 Mihomo 原生 Tailscale 出站
+    hostname: flclash-android           # 在 Tailscale 后台显示的设备名
+    auth-key: tskey-auth-kEBFGCv2xM11CNTRL-NKH7bBvip6T7mDaeHR787TCyG5z9uYrN # 请替换为你在 Tailscale 后台生成的 tskey-auth-... 密钥
+    state-dir: ./tailscale              # Tailscale 状态持久化目录
+    ephemeral: false                    # 非临时节点（保持设备记录）
+    udp: true                           # 开启 UDP 转发
+    accept-routes: true                 # 接收 Tailnet 子网路由
+    ip-version: ipv4-prefer             # 优先使用 IPv4 连接
 
 proxy-groups:                           # 策略组配置
+  - name: _Tailscale_Internal           # 内部隐藏策略组（仅供分流规则后台调用，前端隐藏）
+    type: select                        # 固定选择
+    hidden: true                        # 在支持 hidden 的前端界面中隐藏此策略组
+    proxies:                            # 仅绑定 Tailnet 节点
+      - Tailnet                         # Tailscale 出站节点
+
   - name: 🌍 默认联网方式                 # 总开关策略组
     type: select                        # 手动选择
     proxies:                            # 可选目标
@@ -149,7 +164,8 @@ proxy-groups:                           # 策略组配置
   - name: 🧠 | 智能 AI                  # 海外 AI 策略组
     type: select                        # 手动选择
     proxies:                            # 可选出口
-      - ➿️ 【-视频线路-】                # 优先走专用线路
+      - ➿️ 【-专用线路-】                # 优先走专用线路（已与注释统一修正）
+      - ➿️ 【-视频线路-】                # 备选走视频线路
       - 🌍 默认联网方式                  # 回退到默认联网方式
 
   - name: ▶️ | YouTube                  # YouTube 策略组
@@ -219,7 +235,7 @@ proxy-groups:                           # 策略组配置
     proxies:                            # 可选出口
       - 🌍 默认联网方式                  # 跟随默认联网方式
 
-  - name: 🎵 | TikTok                   # TikTok 策略组（修正拼写）
+  - name: 🎵 | TikTok                   # TikTok 策略组
     type: select                        # 手动选择
     proxies:                            # 可选出口
       - 🌍 默认联网方式                  # 跟随默认联网方式
@@ -521,6 +537,9 @@ rule-providers:                         # 远程规则集
 # ==========================================================================================
 
 rules:                                  # 分流规则（已修正顺序：先直连/拦截，再海外 AI 与外网，最后兜底）
+  - IP-CIDR,100.64.0.0/10,_Tailscale_Internal,no-resolve # Tailscale 内网 IP 段（含台式机 100.86.252.117）走隐藏策略组
+  - DOMAIN-SUFFIX,ts.net,_Tailscale_Internal             # Tailscale MagicDNS 域名走隐藏策略组
+
   - 'PROCESS-NAME,v2ray,DIRECT'             # V2Ray 进程直连防回环
   - 'PROCESS-NAME,Surge%203,DIRECT'         # Surge 3 进程直连防回环
   - 'PROCESS-NAME,ss-local,DIRECT'          # Shadowsocks 进程直连
