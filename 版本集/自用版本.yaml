@@ -376,8 +376,8 @@ rule-providers:                         # 远程规则集
   智能AI:                               # 海外 AI 规则集
     behavior: classical                 # 经典规则格式
     type: http                          # HTTP 拉取
-    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%99%BA%E8%83%BDAI.yaml" # 规则链接
-    path: Scannet/规则集/智能AI.yaml    # 本地路径
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E6%B5%B7%E5%A4%96AI.yaml" # 规则链接
+    path: Scannet/规则集/海外AI.yaml    # 本地路径
     interval: 86400                     # 每天更新一次
 
   Steam:                                # Steam 游戏规则集
@@ -422,7 +422,7 @@ rule-providers:                         # 远程规则集
     path: Scannet/规则集/Telegram.yaml  # 本地路径
     interval: 86400                     # 每天更新一次
 
-  TikTok:                               # TikTok 规则集（修正原 TikTko 拼写，请同步核对仓库文件名）
+  TikTok:                               # TikTok 规则集
     behavior: classical                 # 经典规则格式
     type: http                          # HTTP 拉取
     url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/TikTok.yaml" # 规则链接
@@ -503,7 +503,7 @@ rule-providers:                         # 远程规则集
     behavior: classical                 # 经典规则格式
     type: http                          # HTTP 拉取
     url: "https://gh-proxy.com/https://raw.githubusercontent.com/fzcaiyu/Clash_for_cy/refs/heads/main/%E8%A7%84%E5%88%99%E9%9B%86/%E5%9B%BD%E5%86%85%E7%BD%91%E5%9D%80.yaml" # 规则链接
-    path: Scannet/规则集/国内网址.yaml  # 修正原路径名不一致问题
+    path: Scannet/规则集/国内网址.yaml  # 与文件名保持一致
     interval: 86400                     # 每天更新一次
 
   局域网IP:                             # 局域网 IP 直连规则集
@@ -566,16 +566,17 @@ rules:                                  # 分流规则（已修正顺序：先�
   - RULE-SET,国内程序,➡️ [ 直连 ]            # 国内程序优先直连
   - RULE-SET,国内网址,➡️ [ 直连 ]            # 国内网站优先直连
   - RULE-SET,局域网IP,➡️ [ 直连 ]            # 局域网地址优先直连
+  - RULE-SET,智能AI,🧠 | 智能 AI             # 海外 AI 走专用 AI 组
   - RULE-SET,微软服务,➡️ [ 直连 ]            # 微软服务优先直连
   - RULE-SET,苹果服务,➡️ [ 直连 ]            # 苹果服务优先直连
 
-  - RULE-SET,智能AI,🧠 | 智能 AI             # 海外 AI 走专用 AI 组
   - RULE-SET,BiliBili,🅱 | BiliBili          # B站分流
   - RULE-SET,Disney,🏰 | Disney              # Disney+ 分流
   - RULE-SET,Emby,🎬 | Emby                  # Emby 分流
   - RULE-SET,HBO,📺 | H B O                  # HBO 分流
   - RULE-SET,Netflix,🎥 | Netflix            # Netflix 分流
   - RULE-SET,YouTube,▶️ | YouTube            # YouTube 分流
+  - RULE-SET,海外媒体,🌍 默认联网方式        # 海外媒体走默认代理
   - RULE-SET,其他外媒,📀 | 其他外媒          # 其他外媒分流
   - RULE-SET,Steam,🎮 | Steam                # Steam 分流
   - RULE-SET,巴哈姆特,🕹︎ | 巴哈姆特          # 巴哈姆特分流
@@ -589,7 +590,6 @@ rules:                                  # 分流规则（已修正顺序：先�
   - RULE-SET,谷歌服务,🇬 | 谷歌服务          # 谷歌服务分流
 
   - RULE-SET,海外云服,🌍 默认联网方式        # 海外云服务走默认代理
-  - RULE-SET,海外媒体,🌍 默认联网方式        # 海外媒体走默认代理
   - RULE-SET,海外网址,🌍 默认联网方式        # 海外网址走默认代理
 
   - GEOIP,CN,➡️ [ 直连 ]                     # 中国大陆 IP 兜底直连
