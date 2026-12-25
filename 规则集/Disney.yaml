@@ -63,19 +63,16 @@ payload:
   ## Android 系统支持
   - PROCESS-NAME,com.disney.disneyplus  # Disney+ Android应用进程
   - PROCESS-NAME,com.disney.datg.videoplatforms.android.abc  # ABC Android应用进程
-  - BUNDLE-ID,com.disney.disneyplus  # Android 应用标识
   - DOMAIN-SUFFIX,android.com  # Android 系统域名
   - DOMAIN-SUFFIX,googleplay.com  # 应用分发平台域名
 
   ## iOS 系统支持
   - PROCESS-NAME,com.disney.disneyplus.ios  # Disney+ iOS应用进程
-  - BUNDLE-ID,com.disney.disneyplus.ios  # iOS 应用标识
   - DOMAIN-SUFFIX,apple.com  # Apple 系统域名
   - DOMAIN-SUFFIX,icloud.com  # 云服务域名
 
   ## 鸿蒙系统支持
   - PROCESS-NAME,com.huawei.disney  # 鸿蒙 Disney 应用进程
-  - BUNDLE-ID,com.huawei.disney  # 鸿蒙应用标识
   - DOMAIN-SUFFIX,harmonyos.com  # 鸿蒙系统域名
 
   ## 电视和机顶盒支持
@@ -91,8 +88,6 @@ payload:
   - PROCESS-NAME,disney.windows  # Windows应用进程
   - PROCESS-NAME,disney.macos  # MacOS应用进程
   - PROCESS-NAME,disney.linux  # Linux应用进程
-  - DOMAIN-SUFFIX,windows.com  # Windows系统域名
-  - DOMAIN-SUFFIX,apple.com/mac  # MacOS系统域名
   - DOMAIN-SUFFIX,linux.org  # Linux系统域名
 
   # 子品牌和服务域名
@@ -122,3 +117,6 @@ payload:
   # 额外匹配
   - DOMAIN-KEYWORD,disney-cdn
   - DOMAIN-KEYWORD,disneyplus-cdn
+
+  # Disney+ 后端服务
+  - DOMAIN-SUFFIX,bamgrid.com

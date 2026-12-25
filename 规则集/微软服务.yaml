@@ -72,6 +72,10 @@ payload:
   - DOMAIN-SUFFIX,minecraft.net  # Minecraft
   - DOMAIN-SUFFIX,mojang.com  # Mojang
 
+  # ========== 8.1 补充的微软官方入口 ==========
+  - DOMAIN-SUFFIX,microsoft365.com  # Microsoft 365 新入口
+  - DOMAIN-SUFFIX,microsoftonline-p.com  # Microsoft 登录兼容入口
+  - DOMAIN-SUFFIX,msft.net  # Microsoft 网络与服务域名
   # ========== 8. 兜底关键词 ==========
   - DOMAIN-KEYWORD,microsoft  # 匹配所有含 microsoft 的域名（含各国区域域名）
 

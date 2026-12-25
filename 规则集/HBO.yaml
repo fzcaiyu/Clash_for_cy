@@ -51,19 +51,16 @@ payload:
   ## Android 系统支持
   - PROCESS-NAME,com.hbo.hbonow  # Android 主应用进程
   - PROCESS-NAME,com.hbo.android  # Android 备用应用进程
-  - BUNDLE-ID,com.hbo.hbonow  # Android 应用标识
   - DOMAIN-SUFFIX,android.com  # Android 系统域名
   - DOMAIN-SUFFIX,googleplay.com  # 应用分发平台域名
 
   ## iOS 系统支持
   - PROCESS-NAME,com.hbo.hbogo  # iOS 主应用进程
-  - BUNDLE-ID,com.hbo.hbogo  # iOS 应用标识
   - DOMAIN-SUFFIX,apple.com  # Apple 系统域名
   - DOMAIN-SUFFIX,icloud.com  # 云服务域名
 
   ## 鸿蒙系统支持
   - PROCESS-NAME,com.huawei.hbo  # 鸿蒙 HBO 应用进程
-  - BUNDLE-ID,com.huawei.hbo  # 鸿蒙应用标识
   - DOMAIN-SUFFIX,harmonyos.com  # 鸿蒙系统域名
 
   ## 电视和机顶盒支持
@@ -80,8 +77,6 @@ payload:
   - PROCESS-NAME,hbo.windows  # Windows 应用进程
   - PROCESS-NAME,hbo.macos  # MacOS 应用进程
   - PROCESS-NAME,hbo.linux  # Linux 应用进程
-  - DOMAIN-SUFFIX,windows.com  # Windows 系统域名
-  - DOMAIN-SUFFIX,apple.com/mac  # MacOS 系统域名
   - DOMAIN-SUFFIX,linux.org  # Linux 系统域名
 
   # 内容分发网络(CDN)
@@ -118,3 +113,6 @@ payload:
   # 额外匹配
   - DOMAIN-KEYWORD,hbogoasia  # HBO Asia 关键词
   - DOMAIN-KEYWORD,hbo-cdn  # HBO CDN 关键词
+
+  # Max 新版服务域名
+  - DOMAIN-SUFFIX,max.com

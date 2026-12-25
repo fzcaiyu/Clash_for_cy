@@ -74,32 +74,27 @@ payload:
   - PROCESS-NAME,com.google.android.youtube  # Android 主应用进程
   - PROCESS-NAME,com.google.android.youtube.tv  # Android TV 应用进程
   - PROCESS-NAME,com.google.android.apps.youtube.music  # YouTube Music 应用进程
-  - BUNDLE-ID,com.google.android.youtube  # Android 应用标识
   - DOMAIN-SUFFIX,android.com  # Android 系统域名
   - DOMAIN-SUFFIX,googleplay.com  # 应用分发平台域名
 
   ## iOS 系统支持
   - PROCESS-NAME,YouTube  # iOS YouTube 应用进程
   - PROCESS-NAME,YouTubeMusic  # iOS YouTube Music 应用进程
-  - BUNDLE-ID,com.google.ios.youtube  # iOS YouTube 应用标识
   - DOMAIN-SUFFIX,apple.com  # Apple 系统域名
   - DOMAIN-SUFFIX,icloud.com  # 云服务域名
 
   ## 鸿蒙系统支持
   - PROCESS-NAME,com.huawei.youtube  # 鸿蒙 YouTube 应用进程
   - PROCESS-NAME,com.huawei.youtubemusic  # 鸿蒙 YouTube Music 应用进程
-  - BUNDLE-ID,com.huawei.youtube  # 鸿蒙 YouTube 应用标识
   - DOMAIN-SUFFIX,harmonyos.com  # 鸿蒙系统域名
   - DOMAIN-SUFFIX,hwcloudlink.com  # 华为云服务域名
 
   ## 电视和机顶盒支持
   - PROCESS-NAME,com.youtube.tv  # YouTube TV 应用进程
   - PROCESS-NAME,youtube.androidtv  # Android TV YouTube 应用进程
-  - PROCESS-NAME,com.google.android.youtube.tv  # Google Android TV YouTube 应用进程
   - PROCESS-NAME,com.apple.tv.youtube  # Apple TV YouTube 应用进程
   - PROCESS-NAME,com.samsung.tv.youtube  # Samsung TV YouTube 应用进程
   - PROCESS-NAME,com.lg.tv.youtube  # LG TV YouTube 应用进程
-  - DOMAIN-SUFFIX,youtube.com/tv  # YouTube TV 专用域名
   - DOMAIN-SUFFIX,youtubetv.com  # YouTube TV 服务域名
   - DOMAIN-SUFFIX,smart-tv.com  # 智能电视通用域名
 
@@ -107,8 +102,6 @@ payload:
   - PROCESS-NAME,youtube.windowsapp  # Windows YouTube 应用进程
   - PROCESS-NAME,youtube.macapp  # MacOS YouTube 应用进程
   - PROCESS-NAME,youtube.linuxapp  # Linux YouTube 应用进程
-  - DOMAIN-SUFFIX,windows.com  # Windows 系统域名
-  - DOMAIN-SUFFIX,apple.com/mac  # MacOS 系统域名
   - DOMAIN-SUFFIX,linux.org  # Linux 系统域名
 
   # 通用服务和技术支持

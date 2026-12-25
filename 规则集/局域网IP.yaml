@@ -21,11 +21,15 @@ payload:
   - IP-CIDR,255.255.255.255/32,no-resolve  # 广播地址（局域网层面广播）
 
 # IPv6 私有和特殊用途地址段
-  - IP-CIDR,::/127,no-resolve  # IPv6起始默认路由（全部地址范围）
-  - IP-CIDR,fc00::/7,no-resolve  # 私有地址（Unique Local Address，类似于IPv4的私有地址）
-  - IP-CIDR,fe80::/10,no-resolve  # 链路本地地址（用于本地通信，例如自动配置）
-  - IP-CIDR,ff00::/8,no-resolve  # 多播地址（IPv6多播通信范围）
+  - IP-CIDR6,::/127,no-resolve  # IPv6起始默认路由（全部地址范围）
+  - IP-CIDR6,fc00::/7,no-resolve  # 私有地址（Unique Local Address，类似于IPv4的私有地址）
+  - IP-CIDR6,fe80::/10,no-resolve  # 链路本地地址（用于本地通信，例如自动配置）
+  - IP-CIDR6,ff00::/8,no-resolve  # 多播地址（IPv6多播通信范围）
 
+# IPv6 回环、未指定和文档地址
+  - IP-CIDR6,::/128,no-resolve  # IPv6 未指定地址
+  - IP-CIDR6,::1/128,no-resolve  # IPv6 回环地址
+  - IP-CIDR6,2001:db8::/32,no-resolve  # IPv6 文档示例地址
 # IPv4多播和保留地址段
   - IP-CIDR,224.0.0.0/3,no-resolve  # 多播地址和未来用途（类D和类E地址，用于特殊网络通信）
 
@@ -38,9 +42,3 @@ payload:
   - IP-CIDR,192.88.99.0/24,no-resolve  # 已废弃的任播地址（IPv6到IPv4中继）
 
 # 私有地址段（局域网IP段）
-  - IP-CIDR,10.0.0.0/8,no-resolve  # 私有地址（局域网专用，广泛用于企业和组织内部网络）
-  - IP-CIDR,172.16.0.0/12,no-resolve  # 私有地址（局域网专用，常用于中大型网络设计）
-  - IP-CIDR,192.168.0.0/16,no-resolve  # 私有地址（局域网专用，常用于家庭和小型企业网络）
-  - IP-CIDR,192.168.1.0/24,no-resolve  # 常见家庭路由器默认地址段
-  - IP-CIDR,192.168.2.0/24,no-resolve  # 二级局域网常见地址段
-  - IP-CIDR,172.20.0.0/16,no-resolve  # 私有地址，常用于企业内网

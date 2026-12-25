@@ -109,11 +109,9 @@ payload:
 
   ## 电视和机顶盒
   - DOMAIN-SUFFIX,tv.apple.com  # Apple TV 服务
-  - DOMAIN-SUFFIX,apple.com/tv  # Apple TV 域名
 
   # 核心服务域名
   ## 云服务
-  - DOMAIN-SUFFIX,icloud.com  # iCloud 主服务
   - DOMAIN-SUFFIX,icloud-content.com  # iCloud 内容分发
   - DOMAIN-SUFFIX,me.com  # Apple 通讯服务
 
@@ -145,6 +143,12 @@ payload:
   - IP-CIDR,198.183.17.0/24,no-resolve  # 性能服务网段
   - IP-CIDR,205.180.175.0/24,no-resolve  # 网络服务网段
 
+  # 补充的 Apple 官方入口
+  - DOMAIN-SUFFIX,apple.com.cn  # Apple 中国主域名
+  - DOMAIN-SUFFIX,icloud.com.cn  # iCloud 中国域名
+  - DOMAIN-SUFFIX,apple-dns.net  # iCloud Private Relay DNS
+  - DOMAIN-SUFFIX,appsto.re  # App Store 短链接
+  - DOMAIN-SUFFIX,applemusic.com  # Apple Music 入口
   # 额外匹配
   - DOMAIN-KEYWORD,apple
   - DOMAIN-KEYWORD,icloud

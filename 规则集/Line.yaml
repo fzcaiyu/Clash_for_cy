@@ -31,33 +31,29 @@ payload:
   ## Android 系统
   - PROCESS-NAME,jp.naver.line.android  # LINE Android 主应用
   - PROCESS-NAME,com.linecorp.linelite  # LINE Lite Android 应用
-  - BUNDLE-ID,jp.naver.line.android  # Android 应用标识
   - DOMAIN-SUFFIX,android.com  # Android 系统域名
   - DOMAIN-SUFFIX,googleplay.com  # 应用分发平台
 
   ## iOS 系统
   - PROCESS-NAME,LINE  # LINE iOS 应用
-  - BUNDLE-ID,jp.naver.line.ios  # iOS 应用标识
   - DOMAIN-SUFFIX,apple.com  # Apple 系统域名
   - DOMAIN-SUFFIX,icloud.com  # 云服务域名
 
   ## 鸿蒙系统
   - PROCESS-NAME,com.huawei.line  # 鸿蒙 LINE 应用
-  - BUNDLE-ID,com.huawei.line  # 鸿蒙应用标识
   - DOMAIN-SUFFIX,harmonyos.com  # 鸿蒙系统域名
 
   ## 电视和机顶盒
   - PROCESS-NAME,com.line.tv  # LINE TV 应用
   - PROCESS-NAME,com.line.androidtv  # LINE Android TV 应用
-  - DOMAIN-SUFFIX,line.com/tv  # LINE TV 专用域名
+  - DOMAIN,line.com/tv  # LINE TV 专用域名
   - DOMAIN-SUFFIX,smart-tv.com  # 智能电视域名
 
   ## 电脑端系统
   - PROCESS-NAME,line.windows  # Windows LINE 应用
   - PROCESS-NAME,line.macos  # MacOS LINE 应用
   - PROCESS-NAME,line.linux  # Linux LINE 应用
-  - DOMAIN-SUFFIX,windows.com  # Windows 系统域名
-  - DOMAIN-SUFFIX,apple.com/mac  # MacOS 系统域名
+  - DOMAIN,apple.com/mac  # MacOS 系统域名
   - DOMAIN-SUFFIX,linux.org  # Linux 系统域名
 
   # LINE 子服务和平台
@@ -79,7 +75,7 @@ payload:
   # 支付和安全服务
   - DOMAIN-SUFFIX,line-apps.com  # LINE 应用服务
   - DOMAIN-SUFFIX,line-scdn.net  # LINE 安全 CDN
-  - DOMAIN-SUFFIX,line.me/pay  # LINE 支付服务
+  - DOMAIN,line.me/pay  # LINE 支付服务
 
   # 额外匹配
   - DOMAIN-KEYWORD,line-cdn

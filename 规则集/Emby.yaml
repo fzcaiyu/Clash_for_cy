@@ -56,19 +56,16 @@ payload:
   ## Android 系统支持
   - PROCESS-NAME,com.mb.android  # Android 主应用进程
   - PROCESS-NAME,com.emby.mobile  # 移动版应用进程
-  - BUNDLE-ID,com.mb.android  # Android 应用标识
   - DOMAIN-SUFFIX,android.com  # Android 系统域名
   - DOMAIN-SUFFIX,googleplay.com  # 应用分发平台域名
 
   ## iOS 系统支持
   - PROCESS-NAME,com.emby.ios  # iOS 应用进程
-  - BUNDLE-ID,com.emby.ios  # iOS 应用标识
   - DOMAIN-SUFFIX,apple.com  # Apple 系统域名
   - DOMAIN-SUFFIX,icloud.com  # 云服务域名
 
   ## 鸿蒙系统支持
   - PROCESS-NAME,com.huawei.emby  # 鸿蒙 Emby 应用进程
-  - BUNDLE-ID,com.huawei.emby  # 鸿蒙应用标识
   - DOMAIN-SUFFIX,harmonyos.com  # 鸿蒙系统域名
 
   ## 电视和机顶盒支持
@@ -84,8 +81,6 @@ payload:
   - PROCESS-NAME,emby.windows  # Windows 应用进程
   - PROCESS-NAME,emby.macos  # MacOS 应用进程
   - PROCESS-NAME,emby.linux  # Linux 应用进程
-  - DOMAIN-SUFFIX,windows.com  # Windows 系统域名
-  - DOMAIN-SUFFIX,apple.com/mac  # MacOS 系统域名
   - DOMAIN-SUFFIX,linux.org  # Linux 系统域名
 
   # 技术支持和服务域名

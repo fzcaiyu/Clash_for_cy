@@ -47,7 +47,6 @@ payload:
   - PROCESS-NAME,Youku,DIRECT               # 优酷
   - PROCESS-NAME,TencentVideo,DIRECT        # 腾讯视频
   - PROCESS-NAME,MangoTV,DIRECT             # 芒果 TV
-  - PROCESS-NAME,Bilibili,DIRECT            # 哔哩哔哩
   - PROCESS-NAME,Kuaishou,DIRECT            # 快手
   - PROCESS-NAME,Douyin,DIRECT              # 抖音
 
@@ -115,3 +114,72 @@ payload:
 
 # 其他
 # 可以在此添加更多程序...
+
+# Windows 可执行文件名补全
+  - PROCESS-NAME,privoxy.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,ss-local.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,trojan-go.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,trojan.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,v2ray.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,naive.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,aria2c.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,baidunetdisk.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,DownloadService.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,fdm.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,NetTransport.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Thunder.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Weiyun.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,qBittorrent.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Transmission.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,uTorrent.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,WebTorrent Helper.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,WebTorrent.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,WeChat.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,QQ.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,DingTalk.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Feishu.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,WPS.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,YoudaoNote.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Evernote.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,iQIYI.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Youku.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,TencentVideo.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,MangoTV.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Kuaishou.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Douyin.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,NeteaseMusic.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,TencentMusic.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,KuGou.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,KuWo.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,QianQian.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Taobao.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Jingdong.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Alipay.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Meituan.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Dianping.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Pinduoduo.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Eleme.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,WeGame.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,SteamClient.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,NetEaseGames.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,TencentGames.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Toutiao.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,SinaNews.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,NetEaseNews.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,PeopleNews.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,ThePaper.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,AlipayFinance.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,HuataiApp.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,EastMoney.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,SZSE.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,SHSE.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,StockMaster.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,VIPKid.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,MOOC.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,Meitu.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,QQBrowser.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,UCWeb.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,SogouExplorer.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,BaiduBrowser.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,WPSCloud.exe,DIRECT             # Windows 可执行文件名
+  - PROCESS-NAME,XunleiKanKan.exe,DIRECT             # Windows 可执行文件名

@@ -591,3 +591,5 @@ payload:
   - DOMAIN-SUFFIX,go.10086.cn
   - DOMAIN-SUFFIX,hivedata.cc
   - DOMAIN-SUFFIX,navi.gd.chinamobile.com
+  # 常见广告平台根域名（补全）
+  - DOMAIN-SUFFIX,admob.com

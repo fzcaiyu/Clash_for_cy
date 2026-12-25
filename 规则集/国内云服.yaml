@@ -34,6 +34,16 @@ payload:
 - DOMAIN-SUFFIX,metaso.cn,no-resolve # 秘塔AI搜索
 - DOMAIN-SUFFIX,tiangong.cn,no-resolve # 昆仑万维天工AI
 
+# 国内云平台主域名与统一 API 入口
+- DOMAIN-SUFFIX,aliyuncs.com,no-resolve      # 阿里云 API 与对象存储
+- DOMAIN-SUFFIX,baidubce.com,no-resolve      # 百度智能云 API 与对象存储
+- DOMAIN-SUFFIX,qianfan.baidubce.com,no-resolve # 百度智能云千帆 API
+- DOMAIN-SUFFIX,cloud.tencent.com,no-resolve # 腾讯云控制台与 API
+- DOMAIN-SUFFIX,tencentcloud.com,no-resolve  # 腾讯云国际化服务入口
+- DOMAIN-SUFFIX,qcloud.com,no-resolve        # 腾讯云 CDN/对象存储
+- DOMAIN-SUFFIX,huaweicloud.com,no-resolve   # 华为云控制台与 API
+- DOMAIN-SUFFIX,volcengine.com,no-resolve    # 火山引擎控制台与 API
+- DOMAIN-SUFFIX,wenxin.baidu.com,no-resolve  # 百度文心服务入口
 # 阿里云服务器IP段（仅中国大陆）
 - IP-CIDR,47.80.0.0/12,no-resolve  # 阿里云华东1区（杭州）
 - IP-CIDR,47.236.0.0/14,no-resolve # 阿里云华北（北京）
@@ -87,7 +97,7 @@ payload:
 
 # 中国移动IP段
 - IP-CIDR,117.136.0.0/14,no-resolve  # 中国移动
-- DOMAIN-SUFFIX,120.204.0.0/15,no-resolve # 中国移动 4G（已修正为 IP-CIDR）
+- IP-CIDR,120.204.0.0/15,no-resolve # 中国移动 4G（已修正为 IP-CIDR）
 - IP-CIDR,183.221.0.0/16,no-resolve  # 中国移动 5G
 - IP-CIDR,211.136.0.0/14,no-resolve  # 中国移动骨干网
 
