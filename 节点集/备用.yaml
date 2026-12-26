@@ -3,20 +3,21 @@ proxies:
 
 #GW 云洞
 
-  - { name: '剩余流量：355.61 GB', type: ss, server: hk3.network-cdn-gw-yd.net, port: 21388, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
+  - { name: '剩余流量：233.26 GB', type: ss, server: hk3.network-cdn-gw-yd.net, port: 21388, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
   - { name: 套餐到期：长期有效, type: ss, server: hk3.network-cdn-gw-yd.net, port: 21388, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
   - { name: '官网导航入口:gw.grrnc.com', type: ss, server: hk3.network-cdn-gw-yd.net, port: 21388, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
-  - { name: VLess测试, type: vless, server: hkcs.network-cdn-gw-yd.net, port: 31188, uuid: a7055004-8413-4fd1-a697-9cebb9b70c84, alterId: 0, cipher: auto, udp: true, flow: xtls-rprx-vision, encryption: none, tls: true, skip-cert-verify: false, servername: www.amazon.science, reality-opts: { public-key: 0YA_R0HCrZoW19n0trw5sLrqbzn6HcGh6IjliSDJd0U, short-id: 9b9f89a95136a48d }, client-fingerprint: chrome, network: tcp }
-  - { name: 香港-Basic-BGP-01, type: ss, server: hk1.network-cdn-gw-yd.net, port: 32060, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
-  - { name: 香港-Basic-BGP-02, type: ss, server: hk2.network-cdn-gw-yd.net, port: 32063, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
-  - { name: 香港-Basic-BGP-03, type: ss, server: hk13.network-cdn-gw-yd.net, port: 32061, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
-  - { name: 香港-Basic-BGP-04, type: ss, server: hk14.network-cdn-gw-yd.net, port: 32062, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
-  - { name: 香港-Basic-BGP-05, type: ss, server: hk15.network-cdn-gw-yd.net, port: 47705, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
-  - { name: 香港-Basic-BGP-06, type: ss, server: hk16.network-cdn-gw-yd.net, port: 47706, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
-  - { name: 香港-Basic-BGP-07, type: ss, server: hk17.network-cdn-gw-yd.net, port: 47707, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
-  - { name: 香港-Basic-BGP-08, type: ss, server: hk18.network-cdn-gw-yd.net, port: 41618, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
-  - { name: 香港-Basic-BGP-09, type: ss, server: hk09.network-cdn-gw-yd.net, port: 41619, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
-  - { name: 香港-Basic-BGP-10, type: ss, server: hk11.network-cdn-gw-yd.net, port: 41610, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
+  - { name: 节点异常，前往官网获取新的客户端, type: ss, server: hk3.network-cdn-gw-yd.net, port: 21388, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
+  - { name: 美国直连-三网优化|X5|, type: mieru, udp: true, server: uscs.network-cdn-gw-yd.net, username: a7055004-8413-4fd1-a697-9cebb9b70c84, password: a7055004-8413-4fd1-a697-9cebb9b70c84, transport: TCP, port: 53619, traffic-pattern: CgUIfBCuBA== }
+  - { name: 香港-Basic-BGP-01, type: mieru, udp: true, server: hk1.network-cdn-gw-yd.net, username: a7055004-8413-4fd1-a697-9cebb9b70c84, password: a7055004-8413-4fd1-a697-9cebb9b70c84, transport: TCP, port: 32160, traffic-pattern: CgUIdBDKBA== }
+  - { name: 香港-Basic-BGP-02, type: mieru, udp: true, server: hk2.network-cdn-gw-yd.net, username: a7055004-8413-4fd1-a697-9cebb9b70c84, password: a7055004-8413-4fd1-a697-9cebb9b70c84, transport: TCP, port: 32163, traffic-pattern: CgYItgEQiQQ= }
+  - { name: 香港-Basic-BGP-03, type: mieru, udp: true, server: hk13.network-cdn-gw-yd.net, username: a7055004-8413-4fd1-a697-9cebb9b70c84, password: a7055004-8413-4fd1-a697-9cebb9b70c84, transport: TCP, port: 32161, traffic-pattern: CgYIggEQsgM= }
+  - { name: 香港-Basic-BGP-04, type: mieru, udp: true, server: hk14.network-cdn-gw-yd.net, username: a7055004-8413-4fd1-a697-9cebb9b70c84, password: a7055004-8413-4fd1-a697-9cebb9b70c84, transport: TCP, port: 32162, traffic-pattern: CgYIjQEQ3QM= }
+  - { name: 香港-Basic-BGP-05, type: mieru, udp: true, server: hk15.network-cdn-gw-yd.net, username: a7055004-8413-4fd1-a697-9cebb9b70c84, password: a7055004-8413-4fd1-a697-9cebb9b70c84, transport: TCP, port: 47715, traffic-pattern: CgYIhwEQyQQ= }
+  - { name: 香港-Basic-BGP-06, type: mieru, udp: true, server: hk16.network-cdn-gw-yd.net, username: a7055004-8413-4fd1-a697-9cebb9b70c84, password: a7055004-8413-4fd1-a697-9cebb9b70c84, transport: TCP, port: 47716, traffic-pattern: CgYIsQEQ5gM= }
+  - { name: 香港-Basic-BGP-07, type: mieru, udp: true, server: hk17.network-cdn-gw-yd.net, username: a7055004-8413-4fd1-a697-9cebb9b70c84, password: a7055004-8413-4fd1-a697-9cebb9b70c84, transport: TCP, port: 47717, traffic-pattern: CgYImwEQxQM= }
+  - { name: 香港-Basic-BGP-08, type: mieru, udp: true, server: hk18.network-cdn-gw-yd.net, username: a7055004-8413-4fd1-a697-9cebb9b70c84, password: a7055004-8413-4fd1-a697-9cebb9b70c84, transport: TCP, port: 41628, traffic-pattern: CgYIsgEQrgQ= }
+  - { name: 香港-Basic-BGP-09, type: mieru, udp: true, server: hk09.network-cdn-gw-yd.net, username: a7055004-8413-4fd1-a697-9cebb9b70c84, password: a7055004-8413-4fd1-a697-9cebb9b70c84, transport: TCP, port: 41629, traffic-pattern: CgYIwQEQwwM= }
+  - { name: 香港-Basic-BGP-10, type: mieru, udp: true, server: hk11.network-cdn-gw-yd.net, username: a7055004-8413-4fd1-a697-9cebb9b70c84, password: a7055004-8413-4fd1-a697-9cebb9b70c84, transport: TCP, port: 41620, traffic-pattern: CgUIbBC/Aw== }
   - { name: 香港-Pro专线-01, type: ss, server: hkp1.network-cdn-gw-yd.net, port: 49911, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
   - { name: 香港-Pro专线-02, type: ss, server: hkp2.network-cdn-gw-yd.net, port: 49912, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
   - { name: 香港-Pro专线-03, type: ss, server: hkp3.network-cdn-gw-yd.net, port: 49913, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
@@ -32,7 +33,8 @@ proxies:
   - { name: 美国-Basic-03, type: ss, server: us08.network-cdn-gw-yd.net, port: 43207, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
   - { name: 美国-Basic直连-01|gpt|三网优化线路|X3, type: ss, server: us9.network-cdn-gw-yd.net, port: 43203, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
   - { name: 美国-Basic直连-02|gpt|三网优化线路|X3, type: ss, server: us10.network-cdn-gw-yd.net, port: 43205, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
-  - { name: 日本-Basic-BGP-01, type: ss, server: jp01.network-cdn-gw-yd.net, port: 48811, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
+  - { name: 日本直连-三网优化|测试中, type: mieru, udp: true, server: jp06.network-cdn-gw-yd.net, username: a7055004-8413-4fd1-a697-9cebb9b70c84, password: a7055004-8413-4fd1-a697-9cebb9b70c84, transport: TCP, port: 32154, traffic-pattern: CgYIpgEQsAQ= }
+  - { name: 日本-Basic-BGP-01, type: ss, server: jp01.network-cdn-gw-yd.net, port: 48821, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
   - { name: 日本-Basic-BGP-02, type: ss, server: jp02.network-cdn-gw-yd.net, port: 48812, cipher: aes-128-gcm, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
   - { name: 日本-Pro家宽-01|X2, type: ss, server: jp3.network-cdn-gw-yd.net, port: 48803, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
   - { name: 日本-Pro家宽-02|X2, type: ss, server: jp04.network-cdn-gw-yd.net, port: 48804, cipher: chacha20-ietf-poly1305, password: a7055004-8413-4fd1-a697-9cebb9b70c84, udp: true }
